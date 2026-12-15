@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="980" height="980" viewBox="0 0 980 980">
+  <defs>
+    <clipPath id="clip-path-3">
+      <path d="M502.8 308 L516.8 308 L516.8 322 L502.8 322 Z"/>
+    </clipPath>
+    <clipPath id="clip-path-4">
+      <path d="M724 886.2 L724 872.2 L738 872.2 L738 886.2 Z"/>
+    </clipPath>
+  </defs>
+  <title>monkey-forest-landing-wireframe-v2.svg</title>
+  <g id="_01_-_Canvas_Background___Guides" data-name="01 - Canvas Background &amp; Guides">
+    <rect id="canvas_bg" x="0" y="2" width="980" height="980" fill="#f8fafc" display="none"/>
+    <text id="doc_title" transform="matrix(1 0 0 1 40 42)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="18" font-weight="bold" fill="#0f172a"><tspan x="0" y="0">WIREFRAME LAYOUT — MONKEY FOREST UBUD PROMO LANDING PAGE</tspan></text>
+    <text id="doc_subtitle" transform="matrix(1 0 0 1 40 64)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="12" fill="#64748b"><tspan x="0" y="0">Mobile Viewport (390px) + Detail Kartu Paket (Monkey Brunch &amp; Monkey Massage)</tspan></text>
+  </g>
+  <g id="_02_-_Mobile_Main_Frame__390px_" data-name="02 - Mobile Main Frame (390px)">
+    <path id="phone_outer_frame" d="M58 90 L412 90 C421.941 90 430 98.059 430 108 L430 912 C430 921.941 421.941 930 412 930 L58 930 C48.059 930 40 921.941 40 912 L40 108 C40 98.059 48.059 90 58 90 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <g id="Section_1_-_Top_Promo_Bar" data-name="Section 1 - Top Promo Bar">
+      <path id="top_bar_box" d="M60 104 L410 104 C414.418 104 418 107.582 418 112 L418 158 C418 162.418 414.418 166 410 166 L60 166 C55.582 166 52 162.418 52 158 L52 112 C52 107.582 55.582 104 60 104 Z" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+      <g id="icon_target">
+        <circle cx="82" cy="135" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+        <circle cx="82" cy="135" r="10" fill="none" stroke="#15803d" stroke-width="1.6"/>
+        <circle cx="82" cy="135" r="4" fill="#15803d"/>
+      </g>
+      <text id="txt_show_ticket" transform="matrix(1 0 0 1 110 131)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="14" font-weight="bold" fill="#0f172a"><tspan x="0" y="0">Show Your Ticket</tspan></text>
+      <text id="txt_get_drink" transform="matrix(1 0 0 1 110 149)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="14" font-weight="bold" fill="#15803d"><tspan x="0" y="0">Get Free Drink</tspan></text>
+      <line id="top_bar_divider" x1="266" y1="114" x2="266" y2="156" fill="#000000" stroke="#94a3b8" stroke-width="1.5"/>
+      <path id="btn_claim_rect" d="M288 116 L396 116 C400.418 116 404 119.582 404 124 L404 146 C404 150.418 400.418 154 396 154 L288 154 C283.582 154 280 150.418 280 146 L280 124 C280 119.582 283.582 116 288 116 Z" fill="#15803d" stroke="#14532d" stroke-width="1.8"/>
+      <text id="btn_claim_text" transform="matrix(1 0 0 1 342 140)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">Claim!</tspan></text>
+    </g>
+    <g id="Section_2_-_Image_Hero" data-name="Section 2 - Image Hero">
+      <path id="hero_box" d="M60 178 L410 178 C414.418 178 418 181.582 418 186 L418 415 C418 419.418 414.418 423 410 423 L60 423 C55.582 423 52 419.418 52 415 L52 186 C52 181.582 55.582 178 60 178 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+      <line id="hero_cross_1" x1="54" y1="180" x2="416" y2="421" fill="#000000" stroke="#94a3b8" stroke-width="1.5"/>
+      <line id="hero_cross_2" x1="416" y1="180" x2="54" y2="421" fill="#000000" stroke="#94a3b8" stroke-width="1.5"/>
+      <path id="hero_label_bg" d="M151 272 L319 272 C322.314 272 325 274.686 325 278 L325 322 C325 325.314 322.314 328 319 328 L151 328 C147.686 328 145 325.314 145 322 L145 278 C145 274.686 147.686 272 151 272 Z" fill="#ffffff" fill-opacity="0.9" stroke="#64748b" stroke-width="1.2"/>
+      <text id="hero_label_1" transform="matrix(1 0 0 1 234.25 297)" x="0.75" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="18" font-weight="bold" fill="#1e293b" letter-spacing="1.5" text-anchor="middle"><tspan x="0.75" y="0">IMAGE</tspan></text>
+      <text id="hero_label_2" transform="matrix(1 0 0 1 234.25 319)" x="0.75" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="18" font-weight="bold" fill="#1e293b" letter-spacing="1.5" text-anchor="middle"><tspan x="0.75" y="0">HERO</tspan></text>
+    </g>
+    <path id="scrollable_box" d="M62 672 L412 672 C416.418 672 420 677.542 420 684.379 L420 842.215 C420 849.052 416.418 854.594 412 854.594 L62 854.594 C57.582 854.594 54 849.052 54 842.215 L54 684.379 C54 677.542 57.582 672 62 672 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <path id="scrollable_inner_hint" d="M72 681.965 L370 681.965 C373.314 681.965 376 686.555 376 692.218 L376 832.341 C376 838.004 373.314 842.594 370 842.594 L72 842.594 C68.686 842.594 66 838.004 66 832.341 L66 692.218 C66 686.555 68.686 681.965 72 681.965 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text id="scrollable_title" transform="matrix(1 0 0 1 212.332 737.755)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle"><tspan x="0" y="0">SCROLLABLE Packages</tspan></text>
+    <text id="scrollable_sub" transform="matrix(1 0 0 1 209.523 783.882)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="11.5" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">(Monkey Brunch &amp; Monkey Massage →)</tspan></text>
+    <path id="scrollbar_track" d="M390 681.965 L406 681.965 C408.209 681.965 410 684.895 410 688.51 L410 839.049 C410 842.664 408.209 845.594 406 845.594 L390 845.594 C387.791 845.594 386 842.664 386 839.049 L386 688.51 C386 684.895 387.791 681.965 390 681.965 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+    <path id="scroll_up_btn" d="M389 681.594 L407 681.594 C408.657 681.594 410 682.937 410 684.594 L410 698.594 C410 700.251 408.657 701.594 407 701.594 L389 701.594 C387.343 701.594 386 700.251 386 698.594 L386 684.594 C386 682.937 387.343 681.594 389 681.594 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+    <polygon id="scroll_up_arrow" points="398,687.594 392,696.594 404,696.594" fill="#1e293b"/>
+    <path id="scroll_thumb" d="M392 739.594 L404 739.594 C405.657 739.594 407 740.937 407 742.594 L407 770.594 C407 772.251 405.657 773.594 404 773.594 L392 773.594 C390.343 773.594 389 772.251 389 770.594 L389 742.594 C389 740.937 390.343 739.594 392 739.594 Z" fill="#64748b"/>
+    <path id="scroll_down_btn" d="M389 825.594 L407 825.594 C408.657 825.594 410 826.937 410 828.594 L410 842.594 C410 844.251 408.657 845.594 407 845.594 L389 845.594 C387.343 845.594 386 844.251 386 842.594 L386 828.594 C386 826.937 387.343 825.594 389 825.594 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+    <polygon id="scroll_down_arrow" points="398,839.594 392,830.594 404,830.594" fill="#1e293b"/>
+    <g>
+      <path id="nav_bar_box" d="M58 866.744 L408 866.744 C412.418 866.744 416 870.326 416 874.744 L416 912.744 C416 917.162 412.418 920.744 408 920.744 L58 920.744 C53.582 920.744 50 917.162 50 912.744 L50 874.744 C50 870.326 53.582 866.744 58 866.744 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+      <g id="icon_walking_person">
+        <circle cx="72" cy="881.744" r="4" fill="#0f172a" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="72" y1="885.744" x2="72" y2="897.744" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="72" y1="889.744" x2="66" y2="895.744" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="72" y1="889.744" x2="78" y2="894.744" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="72" y1="897.744" x2="67" y2="907.744" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        <line x1="72" y1="897.744" x2="78" y2="907.744" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <circle id="dot_1" cx="90" cy="901.744" r="2" fill="#475569"/>
+      <circle id="dot_2" cx="99" cy="899.744" r="2.2" fill="#475569"/>
+      <circle id="dot_3" cx="108" cy="897.744" r="2.5" fill="#475569"/>
+      <circle id="dot_4" cx="117" cy="895.744" r="2.8" fill="#475569"/>
+      <path id="icon_cloud" d="M132 899.744 C127 899.744 124 895.744 125 891.744 C125 886.744 130 883.744 135 884.744 C138 881.744 144 881.744 147 885.744 C152 885.744 155 889.744 154 894.744 C154 897.744 151 899.744 147 899.744 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+      <text id="txt_50m" transform="matrix(1 0 0 1 164 899.744)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="16" font-weight="bold" fill="#0f172a"><tspan x="0" y="0">50m</tspan></text>
+      <line id="nav_divider" x1="212" y1="875.744" x2="212" y2="911.744" fill="#000000" stroke="#64748b" stroke-width="1.8"/>
+      <text id="txt_direct_me" transform="matrix(1 0 0 1 226 899.744)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="16" font-weight="bold" fill="#15803d"><tspan x="0" y="0">Direct Me</tspan></text>
+      <polygon id="gps_badge_shape" points="333,880.744 385,880.744 395,893.744 385,906.744 333,906.744 323,893.744" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+      <text id="txt_gps" transform="matrix(1 0 0 1 360 898.705)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="13" font-weight="bold" fill="#14532d" text-anchor="middle"><tspan x="0" y="0">GPS</tspan></text>
+    </g>
+    <g id="Section_6_-_Bottom_Reward___QR_Card" data-name="Section 6 - Bottom Reward &amp; QR Card">
+      <path id="bottom_card_box" d="M60 434 L406 434 C411.523 434 416 438.477 416 444 L416 646 C416 651.523 411.523 656 406 656 L60 656 C54.477 656 50 651.523 50 646 L50 444 C50 438.477 54.477 434 60 434 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+      <path id="bottom_title_box" d="M70 447 L396 447 C399.314 447 402 449.686 402 453 L402 485 C402 488.314 399.314 491 396 491 L70 491 C66.686 491 64 488.314 64 485 L64 453 C64 449.686 66.686 447 70 447 Z" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+      <text id="bottom_title_text" transform="matrix(1 0 0 1 78 475)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="18" font-weight="bold" fill="#0f172a"><tspan x="0" y="0">Just Finish Monkey Forest!</tspan></text>
+      <g id="group_steps">
+        <circle cx="76" cy="517" r="10" fill="#15803d"/>
+        <text transform="matrix(1 0 0 1 76 521)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">1</tspan></text>
+        <text transform="matrix(1 0 0 1 93 521)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="13.5" font-weight="bold" fill="#1e293b"><tspan x="0" y="0">Show your Ticket</tspan></text>
+        <circle cx="76" cy="549" r="10" fill="#15803d"/>
+        <text transform="matrix(1 0 0 1 76 553)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">2</tspan></text>
+        <text transform="matrix(1 0 0 1 93 548)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="13.5" fill="#1e293b"><tspan x="0" y="0">Walk 50m and get</tspan></text>
+        <text transform="matrix(1 0 0 1 93 564)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="13.5" font-weight="bold" fill="#15803d"><tspan x="0" y="0">your reward</tspan></text>
+        <circle cx="76" cy="595" r="10" fill="#0f172a"/>
+        <text transform="matrix(1 0 0 1 76 599)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">3</tspan></text>
+        <text transform="matrix(1 0 0 1 93 593)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="13.5" font-weight="bold" fill="#1e293b"><tspan x="0" y="0">OR foto the QR</tspan></text>
+        <text transform="matrix(1 0 0 1 93 609)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="13.5" fill="#1e293b"><tspan x="0" y="0">in banner</tspan></text>
+      </g>
+      <g id="group_qr_code">
+        <path id="qr_outer_box" d="M280 507 L388 507 C392.418 507 396 510.582 396 515 L396 627 C396 631.418 392.418 635 388 635 L280 635 C275.582 635 272 631.418 272 627 L272 515 C272 510.582 275.582 507 280 507 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+        <rect x="286" y="521" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="3"/>
+        <rect x="292" y="527" width="14" height="14" fill="#0f172a"/>
+        <rect x="356" y="521" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="3"/>
+        <rect x="362" y="527" width="14" height="14" fill="#0f172a"/>
+        <rect x="286" y="579" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="3"/>
+        <rect x="292" y="585" width="14" height="14" fill="#0f172a"/>
+        <rect x="322" y="523" width="8" height="8" fill="#0f172a"/>
+        <rect x="336" y="531" width="8" height="8" fill="#0f172a"/>
+        <rect x="322" y="543" width="10" height="10" fill="#0f172a"/>
+        <rect x="290" y="557" width="12" height="8" fill="#0f172a"/>
+        <rect x="314" y="559" width="14" height="14" fill="#0f172a"/>
+        <rect x="340" y="557" width="10" height="10" fill="#0f172a"/>
+        <rect x="360" y="559" width="18" height="8" fill="#0f172a"/>
+        <rect x="324" y="581" width="12" height="12" fill="#0f172a"/>
+        <rect x="346" y="579" width="10" height="10" fill="#0f172a"/>
+        <rect x="364" y="585" width="16" height="16" fill="#0f172a"/>
+        <text transform="matrix(1 0 0 1 334 623)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle"><tspan x="0" y="0">QR BANNER</tspan></text>
+      </g>
+    </g>
+  </g>
+  <g id="_03_-_Scrollable_Package_Cards__Detail_" data-name="03 - Scrollable Package Cards (Detail)">
+    <text transform="matrix(1 0 0 1 520 108)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="14" font-weight="bold" fill="#334155"><tspan x="0" y="0">DETAIL KARTU DI DALAM &quot;SCROLLABLE PACKAGES&quot;</tspan></text>
+    <text transform="matrix(0.621 0 0 1 520 130.457)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="16.307" fill="#64748b"><tspan x="0" y="0">Sesuai sketsa detail kanan: Monkey Brunch (100.000) &amp; Monkey Massage (95.000)</tspan></text>
+    <g id="Card_1_-_Monkey_Brunch__100.000_" data-name="Card 1 - Monkey Brunch (100.000)">
+      <path id="card1_bg" d="M532 142 L928 142 C934.627 142 940 147.373 940 154 L940 480 C940 486.627 934.627 492 928 492 L532 492 C525.373 492 520 486.627 520 480 L520 154 C520 147.373 525.373 142 532 142 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+      <path id="card1_header_bg" d="M540 156 L920 156 C923.314 156 926 158.686 926 162 L926 186 C926 189.314 923.314 192 920 192 L540 192 C536.686 192 534 189.314 534 186 L534 162 C534 158.686 536.686 156 540 156 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text id="card1_title" transform="matrix(1 0 0 1 548 179)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="15" font-weight="bold" fill="#0f172a"><tspan x="0" y="0">Monkey Forest Visitor Package</tspan></text>
+      <path id="card1_media_row" d="M542 202 L918 202 C922.418 202 926 205.582 926 210 L926 316 C926 320.418 922.418 324 918 324 L542 324 C537.582 324 534 320.418 534 316 L534 210 C534 205.582 537.582 202 542 202 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+      <g id="card1_sketch_art">
+        <path d="M550 210 L753 210 C756.314 210 759 212.686 759 216 L759 310 C759 313.314 756.314 316 753 316 L550 316 C546.686 316 544 313.314 544 310 L544 216 C544 212.686 546.686 210 550 210 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+        <path d="M554 272 C556.667 247.333 566 230 582 220" fill="none" stroke="#334155" stroke-width="1.7"/>
+        <path d="M563 242 C554.333 236.667 548.667 236 546 240" fill="none" stroke="#334155" stroke-width="1.7"/>
+        <path d="M568 233 C558.667 225.667 552.333 223.667 549 227" fill="none" stroke="#334155" stroke-width="1.7"/>
+        <path d="M574 226 C566.667 218 560.667 215.333 556 218" fill="none" stroke="#334155" stroke-width="1.7"/>
+        <path d="M568 238 C578.667 234 585.667 234 589 238" fill="none" stroke="#334155" stroke-width="1.7"/>
+        <ellipse cx="608" cy="286" rx="44" ry="18" fill="#f1f5f9" stroke="#334155" stroke-width="1.7"/>
+        <circle cx="592" cy="285" r="7" fill="#cbd5e1" stroke="#334155" stroke-width="1.7"/>
+        <circle cx="609" cy="283" r="8" fill="#cbd5e1" stroke="#334155" stroke-width="1.7"/>
+        <circle cx="626" cy="286" r="6" fill="#cbd5e1" stroke="#334155" stroke-width="1.7"/>
+        <path d="M648 284 L678 284 L673 300 C672 303 654 303 653 300 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.7"/>
+        <polygon points="686,236 712,236 708,296 690,296" fill="#ffffff" stroke="#334155" stroke-width="1.7"/>
+        <line x1="687" y1="252" x2="711" y2="252" fill="none" stroke="#334155" stroke-width="1.7" stroke-dasharray="3 2"/>
+        <line x1="702" y1="236" x2="713" y2="220" fill="none" stroke="#334155" stroke-width="2"/>
+        <polygon points="719,240 745,240 741,298 723,298" fill="#ffffff" stroke="#334155" stroke-width="1.7"/>
+        <line x1="720" y1="256" x2="744" y2="256" fill="none" stroke="#334155" stroke-width="1.7" stroke-dasharray="3 2"/>
+        <line x1="735" y1="240" x2="746" y2="224" fill="none" stroke="#334155" stroke-width="2"/>
+      </g>
+      <g id="card1_sub_headline">
+        <text transform="matrix(1 0 0 1 841.6 254)" x="0.4" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="21" font-weight="bold" fill="#0f172a" letter-spacing="0.8" text-anchor="middle"><tspan x="0.4" y="0">MONKEY</tspan></text>
+        <text transform="matrix(1 0 0 1 841.6 282)" x="0.4" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="21" font-weight="bold" fill="#15803d" letter-spacing="0.8" text-anchor="middle"><tspan x="0.4" y="0">BRUNCH</tspan></text>
+      </g>
+      <path id="card1_price_bar" d="M540 336 L724 336 C727.314 336 730 338.686 730 342 L730 366 C730 369.314 727.314 372 724 372 L540 372 C536.686 372 534 369.314 534 366 L534 342 C534 338.686 536.686 336 540 336 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+      <path d="M546 342 L570 342 C572.209 342 574 343.791 574 346 L574 362 C574 364.209 572.209 366 570 366 L546 366 C543.791 366 542 364.209 542 362 L542 346 C542 343.791 543.791 342 546 342 Z" fill="#15803d"/>
+      <text transform="matrix(1 0 0 1 558 358)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">Rp</tspan></text>
+      <text id="card1_price_text" transform="matrix(1 0 0 1 584 360)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="17" font-weight="bold" fill="#14532d"><tspan x="0" y="0">100.000</tspan></text>
+      <g id="card1_desc_lines">
+        <line x1="536" y1="394" x2="724" y2="394" fill="#000000" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="536" y1="414" x2="708" y2="414" fill="#000000" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="536" y1="434" x2="718" y2="434" fill="#000000" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="536" y1="454" x2="691" y2="454" fill="#000000" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g id="card1_order_panel">
+        <path d="M750 336 L918 336 C922.418 336 926 339.582 926 344 L926 464 C926 468.418 922.418 472 918 472 L750 472 C745.582 472 742 468.418 742 464 L742 344 C742 339.582 745.582 336 750 336 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+        <g id="card1_qty_picker">
+          <path d="M778 352 L782 352 C794.15 352 804 361.85 804 374 L804 434 C804 446.15 794.15 456 782 456 L778 456 C765.85 456 756 446.15 756 434 L756 374 C756 361.85 765.85 352 778 352 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+          <path d="M780 356 C790 372 790 436 780 452" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="762" y1="384" x2="798" y2="384" fill="#000000" stroke="#cbd5e1" stroke-width="1.2"/>
+          <line x1="762" y1="424" x2="798" y2="424" fill="#000000" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text transform="matrix(1 0 0 1 778 411)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle"><tspan x="0" y="0">1</tspan></text>
+        </g>
+        <path id="card1_btn_order" d="M824 360 L904 360 C908.418 360 912 363.582 912 368 L912 440 C912 444.418 908.418 448 904 448 L824 448 C819.582 448 816 444.418 816 440 L816 368 C816 363.582 819.582 360 824 360 Z" fill="#15803d" stroke="#14532d" stroke-width="1.8"/>
+        <text transform="matrix(1 0 0 1 863.5 410)" x="0.5" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="17" font-weight="bold" fill="#ffffff" letter-spacing="1" text-anchor="middle"><tspan x="0.5" y="0">ORDER</tspan></text>
+      </g>
+    </g>
+    <g id="Card_2_-_Monkey_Massage__95.000_" data-name="Card 2 - Monkey Massage (95.000)">
+      <path id="card2_bg" d="M532 518 L928 518 C934.627 518 940 523.373 940 530 L940 856 C940 862.627 934.627 868 928 868 L532 868 C525.373 868 520 862.627 520 856 L520 530 C520 523.373 525.373 518 532 518 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+      <path id="card2_header_bg" d="M540 532 L920 532 C923.314 532 926 534.686 926 538 L926 562 C926 565.314 923.314 568 920 568 L540 568 C536.686 568 534 565.314 534 562 L534 538 C534 534.686 536.686 532 540 532 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text id="card2_title" transform="matrix(1 0 0 1 548 555)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="15" font-weight="bold" fill="#0f172a"><tspan x="0" y="0">Monkey Forest Visitor Package</tspan></text>
+      <path id="card2_media_row" d="M542 578 L918 578 C922.418 578 926 581.582 926 586 L926 692 C926 696.418 922.418 700 918 700 L542 700 C537.582 700 534 696.418 534 692 L534 586 C534 581.582 537.582 578 542 578 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+      <g id="card2_sketch_art">
+        <path d="M550 586 L753 586 C756.314 586 759 588.686 759 592 L759 686 C759 689.314 756.314 692 753 692 L550 692 C546.686 692 544 689.314 544 686 L544 592 C544 588.686 546.686 586 550 586 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M568 606 L676 606 C679.314 606 682 608.686 682 612 L682 666 C682 669.314 679.314 672 676 672 L568 672 C564.686 672 562 669.314 562 666 L562 612 C562 608.686 564.686 606 568 606 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M572 620 L586 620 C588.209 620 590 621.791 590 624 L590 654 C590 656.209 588.209 658 586 658 L572 658 C569.791 658 568 656.209 568 654 L568 624 C568 621.791 569.791 620 572 620 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="602" cy="639" r="14" fill="#ffffff" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+        <polygon points="616,630 662,632 662,646 616,648" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+        <polyline points="622,630 612,616 598,620" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+        <polyline points="622,648 612,662 598,658" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="662" y1="634" x2="712" y2="624" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="662" y1="644" x2="712" y2="654" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g id="card2_sub_headline">
+        <text transform="matrix(1 0 0 1 841.6 630)" x="0.4" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="21" font-weight="bold" fill="#0f172a" letter-spacing="0.8" text-anchor="middle"><tspan x="0.4" y="0">MONKEY</tspan></text>
+        <text transform="matrix(1 0 0 1 841.7 658)" x="0.3" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="20" font-weight="bold" fill="#15803d" letter-spacing="0.6" text-anchor="middle"><tspan x="0.3" y="0">MASSAGE</tspan></text>
+      </g>
+      <path id="card2_price_bar" d="M540 712 L724 712 C727.314 712 730 714.686 730 718 L730 742 C730 745.314 727.314 748 724 748 L540 748 C536.686 748 534 745.314 534 742 L534 718 C534 714.686 536.686 712 540 712 Z" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+      <path d="M546 718 L570 718 C572.209 718 574 719.791 574 722 L574 738 C574 740.209 572.209 742 570 742 L546 742 C543.791 742 542 740.209 542 738 L542 722 C542 719.791 543.791 718 546 718 Z" fill="#15803d"/>
+      <text transform="matrix(1 0 0 1 558 734)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">Rp</tspan></text>
+      <text id="card2_price_text" transform="matrix(1 0 0 1 584 736)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="17" font-weight="bold" fill="#14532d"><tspan x="0" y="0">95.000</tspan></text>
+      <g id="card2_desc_lines">
+        <line x1="536" y1="770" x2="724" y2="770" fill="#000000" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="536" y1="790" x2="708" y2="790" fill="#000000" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="536" y1="810" x2="718" y2="810" fill="#000000" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="536" y1="830" x2="691" y2="830" fill="#000000" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g id="card2_order_panel">
+        <path d="M750 712 L918 712 C922.418 712 926 715.582 926 720 L926 840 C926 844.418 922.418 848 918 848 L750 848 C745.582 848 742 844.418 742 840 L742 720 C742 715.582 745.582 712 750 712 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+        <g id="card2_qty_picker">
+          <path d="M778 728 L782 728 C794.15 728 804 737.85 804 750 L804 810 C804 822.15 794.15 832 782 832 L778 832 C765.85 832 756 822.15 756 810 L756 750 C756 737.85 765.85 728 778 728 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+          <path d="M780 732 C790 748 790 812 780 828" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="762" y1="760" x2="798" y2="760" fill="#000000" stroke="#cbd5e1" stroke-width="1.2"/>
+          <line x1="762" y1="800" x2="798" y2="800" fill="#000000" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text transform="matrix(1 0 0 1 778 787)" x="0" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle"><tspan x="0" y="0">1</tspan></text>
+        </g>
+        <path id="card2_btn_order" d="M824 736 L904 736 C908.418 736 912 739.582 912 744 L912 816 C912 820.418 908.418 824 904 824 L824 824 C819.582 824 816 820.418 816 816 L816 744 C816 739.582 819.582 736 824 736 Z" fill="#15803d" stroke="#14532d" stroke-width="1.8"/>
+        <text transform="matrix(1 0 0 1 863.5 786)" x="0.5" y="0" xml:space="preserve" font-family="&apos;DejaVu Sans&apos;, sans-serif" font-size="17" font-weight="bold" fill="#ffffff" letter-spacing="1" text-anchor="middle"><tspan x="0.5" y="0">ORDER</tspan></text>
+      </g>
+    </g>
+  </g>
+  <g id="_04_-_Flow_Connector_Arrows" data-name="04 - Flow Connector Arrows">
+    <polyline id="connector_card_1" points="414.48,766.579 469.119,766.579 469.119,315 514,315" fill="none" stroke="#475569" stroke-width="2"/>
+    <g clip-path="url(#clip-path-3)">
+      <polygon points="502.8,310.1 515.4,315 502.8,319.9" fill="#475569"/>
+    </g>
+    <polyline id="connector_card_2" points="414.48,798.544 458.237,798.544 458.237,893.744 730.722,893.744 730.722,885.2" fill="none" stroke="#475569" stroke-width="2"/>
+    <g clip-path="url(#clip-path-4)">
+      <polygon points="726.1,886.2 731,873.6 735.9,886.2" fill="#475569"/>
+    </g>
+  </g>
+</svg>

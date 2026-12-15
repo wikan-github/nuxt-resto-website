@@ -105,6 +105,8 @@
         with smooth acceleration/deceleration (ease)". */
 	--transition: 0.3s ease;
 
+	--color-green-forest:#267a44;
+	--color-dark-green-forest: #144228;
 	--color-forest: #1f2a24;
 	--color-forest-2: #2f5d3f;
 	--color-cream: #f7f3ec;

@@ -24,42 +24,55 @@
   setup
   lang="ts"
 >
-  import CampaignHero from '~/components/monkey-forest/CampaignHero.vue';
-  import StickyTopBar from '~/components/monkey-forest/StickyTopBar.vue';
+import CampaignHeaderBar from '~/components/monkey-forest/CampaignHeaderBar.vue';
+
 
   definePageMeta({
     layout: 'monkey-forest-exit'
   });
-  const loremText ='Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempore natus minima vel deleniti, possimus commodi illo neque quasi ullam suscipit? Facere eum incidunt qui laborum iure vero quasi asperiores deleniti.';
   
-  const translatedStickyBarText = computed (
-    () => loremText
+  const translated_topbar_title = computed (
+    () => { 
+      return 'Show Your Ticket'; 
+    }
   );
 
-  const translatedCTAText = computed (
-    () => "Get My Drink"
+  const translated_topbar_reward = computed (
+    () => { 
+      return 'Get Free Drink'; 
+    }
+  );
+  const translatedCTA = computed (
+    () => {
+      return 'Claim!';
+    }
   );
 
 </script>
 
 <template>
-  <main>
-    <!-- Sticky offer bar for mobile view -->
-    <StickyTopBar
-      @claim-click=""
-      :sticky-bar-text= translatedStickyBarText
-      :cta-text= translatedCTAText
+  <div class="sticky_top_bar">
+     <CampaignHeaderBar 
+
+      @wa-click=""
+      :Title= translated_topbar_title
+      :Reward = translated_topbar_reward
+      :WAText= translatedCTA
     />
+  </div>
+    <!-- Sticky offer bar for mobile view -->
+   
 
 
 
     <!-- Campaign Hero -->
-    <CampaignHero />
+    <!-- <CampaignHero /> -->
 
-    <p>Campaign Hero now</p>
+    <!-- <p>Campaign Hero now</p> -->
 
-    <div></div>
-  </main>
+    <!-- <div></div> -->
+  <!-- </main> -->
 </template>
 
-<style scoped></style>
+<style scoped>
+</style>

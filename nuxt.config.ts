@@ -19,6 +19,12 @@ export default defineNuxtConfig({
   // 📚 Think of it like a "minimum version guarantee" for API behavior.
   compatibilityDate: '2025-07-15',
 
+  components: [
+    {path:'~/components/monkey-forest',pathPrefix:false},
+    // everything else: default behavior, but skip monkey-forest to avoid duplicate registrations
+    {path:'~/components',pathPrefix:true,ignore:['**/monkey-forest/**']}
+  ],
+
   // css: an array of global stylesheets to load on EVERY page.
   // '~' is a Nuxt alias that means "the project root".
   // So '~/assets/css/theme.css' points to <project-root>/assets/css/theme.css
@@ -31,6 +37,15 @@ export default defineNuxtConfig({
   devServer: {
     host: '0.0.0.0',
     port: 3001,
+  },
+  //allow ngrok tunnel
+  vite: {
+    server: {
+      allowedHosts: [
+        'crummy-unicycle-alienable.ngrok-free.dev',
+        'privileges-producers-libraries-south.trycloudflare.com'
+      ],
+    },
   },
 
   // runtimeConfig exposes values to the app via useRuntimeConfig().

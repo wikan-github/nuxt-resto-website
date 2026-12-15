@@ -1,22 +1,45 @@
-
 <template>
-  <div 
-    class="pulse-dot-container" 
+  <div
+    class="pulse-dot-container"
     :style="{ width: `${size}px`, height: `${size}px` }"
   >
-    <div 
-      class="pulse-dot-ping" 
-      :style="{ 
-        backgroundColor: pingColor, 
-        animationDuration: `${speed}s` 
+    <!-- Ring 1 -->
+    <div
+      class="pulse-dot-ping"
+      :style="{
+        borderColor: pingColor,
+        animationDuration: `${speed}s`,
+        animationDelay: '0s',
       }"
     ></div>
-    <div 
-      class="pulse-dot" 
-      :style="{ 
+
+    <!-- Ring 2 -->
+    <div
+      class="pulse-dot-ping"
+      :style="{
+        borderColor: pingColor,
+        animationDuration: `${speed}s`,
+        animationDelay: `${speed / 3}s`,
+      }"
+    ></div>
+
+    <!-- Ring 3 -->
+    <div
+      class="pulse-dot-ping"
+      :style="{
+        borderColor: pingColor,
+        animationDuration: `${speed}s`,
+        animationDelay: `${(speed * 2) / 3}s`,
+      }"
+    ></div>
+
+    <!-- Center Solid Dot -->
+    <div
+      class="pulse-dot"
+      :style="{
         backgroundColor: color,
-        width: `${size}px`, 
-        height: `${size}px`
+        width: `${size}px`,
+        height: `${size}px`,
       }"
     ></div>
   </div>
@@ -26,36 +49,39 @@
 defineProps({
   size: {
     type: Number,
-    default: 10
+    default: 10,
   },
   color: {
     type: String,
-    default: '#22c55e'
+    default: '#1b8a44',
   },
   pingColor: {
     type: String,
-    default: '#4ade80'
+    default: '#1b8a44',
   },
   speed: {
     type: Number,
-    default: 1.5
-  }
-});
+    default: 2.4,
+  },
+})
 </script>
 
 <style scoped>
 .pulse-dot-container {
   position: relative;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
 .pulse-dot-ping {
-  animation: ping cubic-bezier(0, 0, 0.2, 1) infinite;
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  opacity: 0.75;
+  border: 2px solid;
+  background-color: transparent;
+  animation: ping cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 .pulse-dot {
@@ -64,10 +90,14 @@ defineProps({
 }
 
 @keyframes ping {
-  75%, 100% {
-    transform: scale(2);
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  75%,
+  100% {
+    transform: scale(3.8);
     opacity: 0;
   }
 }
 </style>
-

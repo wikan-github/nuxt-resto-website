@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="395.5" height="922.5" viewBox="0 0 395.5 922.5">
+  <g transform="translate(1.25, 1.25)">
+    <rect width="393" height="852" rx="18" ry="18" fill="#1F3324" stroke="#1E293B" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(7.25, 8.25)">
+    <rect width="380" height="62" rx="8" ry="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+    <g transform="translate(14.54, 15)">
+      <path d="M33.22 16C33.22 24.84 25.79 32 16.61 32C7.44 32 0 24.84 0 16C0 7.16 7.44 0 16.61 0C25.79 0 33.22 7.16 33.22 16Z" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+      <g transform="translate(6.23, 6)">
+        <path d="M20.77 10C20.77 15.52 16.12 20 10.38 20C4.65 20 0 15.52 0 10C0 4.48 4.65 0 10.38 0C16.12 0 20.77 4.48 20.77 10Z" fill="none" stroke="#15803D" stroke-width="1.6"/>
+      </g>
+      <g transform="translate(12.46, 12)">
+        <path d="M8.31 4C8.31 6.21 6.45 8 4.15 8C1.86 8 0 6.21 0 4C0 1.79 1.86 0 4.15 0C6.45 0 8.31 1.79 8.31 4Z" fill="#15803D"/>
+      </g>
+    </g>
+    <g transform="translate(60.22, 14.15)">
+      <text font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#0F172A" xml:space="preserve"><tspan x="0" y="12.85">Show Your Ticket</tspan></text>
+    </g>
+    <g transform="translate(60.22, 32.15)">
+      <text font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#15803D" xml:space="preserve"><tspan x="0" y="12.85">Get Free Drink</tspan></text>
+    </g>
+    <g transform="translate(222.19, 10) rotate(90, 0, 0)">
+      <line x1="0" y1="-0.75" x2="43.61" y2="-0.75" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(236.72, 12)">
+      <rect width="128.74" height="38" rx="8" ry="8" fill="#15803D" stroke="#14532D" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(273.06, 22.31)">
+      <text font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#FFFFFF" xml:space="preserve"><tspan x="1.09" y="13.69">Claim!</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(7.25, 75.25)">
+    <rect width="380" height="253" rx="8" ry="8" fill="#E2E8F0" stroke="#334155" stroke-width="1.8"/>
+    <g transform="translate(7, 7) rotate(33.14, 0, 0)">
+      <line x1="0" y1="-0.75" x2="437.12" y2="-0.75" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(373, 7) rotate(146.86, 0, 0)">
+      <line x1="0" y1="-0.75" x2="437.12" y2="-0.75" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(96, 98)">
+      <rect width="188" height="57" rx="6" ry="6" fill="#FFFFFF" fill-opacity="0.9" stroke="#64748B" stroke-width="1.2"/>
+    </g>
+    <g transform="translate(154, 105)">
+      <text font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#1E293B" letter-spacing="1.5" xml:space="preserve"><tspan x="0.19" y="16.73">IMAGE</tspan></text>
+    </g>
+    <g transform="translate(159, 127)">
+      <text font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#1E293B" letter-spacing="1.5" xml:space="preserve"><tspan x="0.49" y="16.73">HERO</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(7.25, 332.25)">
+    <g>
+      <g>
+        <rect width="380" height="154" rx="10" ry="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+        <g transform="translate(14.54, 11.58)">
+          <rect width="350.93" height="40.91" rx="6" ry="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+        </g>
+        <g transform="translate(29.07, 22.06)">
+          <text font-family="DejaVu Sans" font-size="18" font-weight="700" fill="#0F172A" xml:space="preserve"><tspan x="0" y="16.73">Just Finish Monkey Forest!</tspan></text>
+        </g>
+        <g transform="translate(43.07, 67)">
+          <text font-family="DejaVu Sans" font-size="13.5" font-weight="700" fill="#1E293B" xml:space="preserve"><tspan x="0" y="12.67">Photo Ticket/Screenshot Page</tspan></text>
+        </g>
+        <g transform="translate(43.07, 91.15)">
+          <text font-family="DejaVu Sans" font-size="13.5" font-weight="700" fill="#1E293B" xml:space="preserve"><tspan x="0" y="12.67">Walk 50m to Trophical View</tspan></text>
+        </g>
+        <g transform="translate(14.54, 115.5)">
+          <ellipse cx="10.67" cy="10.69" rx="10.67" ry="10.69" fill="#15803D"/>
+          <g transform="translate(0, 4.28)">
+            <text font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#FFFFFF" xml:space="preserve"><tspan x="6.85" y="10.31">3</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(14.54, 89)">
+          <ellipse cx="10.67" cy="10.69" rx="10.67" ry="10.69" fill="#15803D"/>
+          <g transform="translate(0, 4.28)">
+            <text font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#FFFFFF" xml:space="preserve"><tspan x="6.85" y="10.31">2</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(43.07, 117.64)">
+          <text font-family="DejaVu Sans" font-size="13.5" font-weight="700" fill="#15803D" xml:space="preserve"><tspan x="0" y="12.67">Get Your Reward</tspan></text>
+        </g>
+        <g transform="translate(14.54, 64.31)">
+          <ellipse cx="10.67" cy="10.69" rx="10.67" ry="10.69" fill="#15803D"/>
+          <g transform="translate(0, 4.28)">
+            <text font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#FFFFFF" xml:space="preserve"><tspan x="6.85" y="10.31">1</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(280, 64)">
+        <rect width="86.46" height="78.07" rx="8" ry="8" fill="#F8FAFC" stroke="#334155" stroke-width="1.8"/>
+        <g transform="translate(9.8, 9.59)">
+          <rect width="18.2" height="17.81" fill="none" stroke="#0F172A" stroke-width="3"/>
+        </g>
+        <g transform="translate(14, 13.7)">
+          <rect width="9.8" height="9.59" fill="#0F172A"/>
+        </g>
+        <g transform="translate(58.79, 9.59)">
+          <rect width="18.2" height="17.81" fill="none" stroke="#0F172A" stroke-width="3"/>
+        </g>
+        <g transform="translate(62.99, 13.7)">
+          <rect width="9.8" height="9.59" fill="#0F172A"/>
+        </g>
+        <g transform="translate(9.8, 49.33)">
+          <rect width="18.2" height="17.81" fill="none" stroke="#0F172A" stroke-width="3"/>
+        </g>
+        <g transform="translate(14, 53.44)">
+          <rect width="9.8" height="9.59" fill="#0F172A"/>
+        </g>
+        <g transform="translate(34.99, 10.96)">
+          <rect width="5.6" height="5.48" fill="#0F172A"/>
+        </g>
+        <g transform="translate(44.79, 16.44)">
+          <rect width="5.6" height="5.48" fill="#0F172A"/>
+        </g>
+        <g transform="translate(34.99, 24.66)">
+          <rect width="7" height="6.85" fill="#0F172A"/>
+        </g>
+        <g transform="translate(12.6, 34.26)">
+          <rect width="8.4" height="5.48" fill="#0F172A"/>
+        </g>
+        <g transform="translate(29.39, 35.63)">
+          <rect width="9.8" height="9.59" fill="#0F172A"/>
+        </g>
+        <g transform="translate(47.59, 34.26)">
+          <rect width="7" height="6.85" fill="#0F172A"/>
+        </g>
+        <g transform="translate(61.59, 35.63)">
+          <rect width="12.6" height="5.48" fill="#0F172A"/>
+        </g>
+        <g transform="translate(36.39, 50.7)">
+          <rect width="8.4" height="8.22" fill="#0F172A"/>
+        </g>
+        <g transform="translate(51.79, 49.33)">
+          <rect width="7" height="6.85" fill="#0F172A"/>
+        </g>
+        <g transform="translate(64.39, 53.44)">
+          <rect width="11.2" height="10.96" fill="#0F172A"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(7.25, 791.25)">
+    <rect width="380" height="53" rx="8" ry="8" fill="#C8EDD2" stroke="#1F3324" stroke-width="1.8"/>
+    <g transform="translate(16.5, 10.8)">
+      <g transform="translate(2.19, 0)">
+        <path d="M8.31 3.93C8.31 6.09 6.45 7.85 4.15 7.85C1.86 7.85 0 6.09 0 3.93C0 1.76 1.86 0 4.15 0C6.45 0 8.31 1.76 8.31 3.93Z" fill="#0F172A" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(6.34, 7.85) rotate(90, 0, 0)">
+        <line x1="1" y1="-1" x2="11.37" y2="-1" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(6.46, 11.65) rotate(135, 0, 0)">
+        <line x1="1" y1="-1" x2="8.13" y2="-1" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(6.23, 11.67) rotate(39.81, 0, 0)">
+        <line x1="1" y1="-1" x2="7.4" y2="-1" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(6.39, 19.5) rotate(116.57, 0, 0)">
+        <line x1="1" y1="-1" x2="10.83" y2="-1" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(6.26, 19.47) rotate(59.04, 0, 0)">
+        <line x1="1" y1="-1" x2="11.41" y2="-1" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g transform="translate(39.45, 32.39)">
+      <path d="M4.15 1.96C4.15 3.05 3.22 3.93 2.08 3.93C0.93 3.93 0 3.05 0 1.96C0 0.88 0.93 0 2.08 0C3.22 0 4.15 0.88 4.15 1.96Z" fill="#475569"/>
+    </g>
+    <g transform="translate(48.59, 30.23)">
+      <path d="M4.57 2.16C4.57 3.35 3.55 4.32 2.28 4.32C1.02 4.32 0 3.35 0 2.16C0 0.97 1.02 0 2.28 0C3.55 0 4.57 0.97 4.57 2.16Z" fill="#475569"/>
+    </g>
+    <g transform="translate(57.62, 27.97)">
+      <path d="M5.19 2.45C5.19 3.81 4.03 4.91 2.6 4.91C1.16 4.91 0 3.81 0 2.45C0 1.1 1.16 0 2.6 0C4.03 0 5.19 1.1 5.19 2.45Z" fill="#475569"/>
+    </g>
+    <g transform="translate(66.66, 25.71)">
+      <path d="M5.81 2.75C5.81 4.27 4.51 5.5 2.91 5.5C1.3 5.5 0 4.27 0 2.75C0 1.23 1.3 0 2.91 0C4.51 0 5.81 1.23 5.81 2.75Z" fill="#475569"/>
+    </g>
+    <g transform="translate(77.67, 15.57)">
+      <path d="M7.47 16.82C2.28 16.82 -0.84 12.9 0.2 8.97C0.2 4.06 5.39 1.12 10.58 2.1C13.7 -0.85 19.93 -0.85 23.04 3.08C28.23 3.08 31.35 7.01 30.31 11.91C30.31 14.86 27.19 16.82 23.04 16.82L7.47 16.82Z" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+    </g>
+    <g transform="translate(118.36, 17.63)">
+      <text font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#0F172A" xml:space="preserve"><tspan x="0" y="15.04">50m</tspan></text>
+    </g>
+    <g transform="translate(168.2, 8.83) rotate(90, 0, 0)">
+      <line x1="0" y1="-0.9" x2="37.12" y2="-0.9" fill="none" stroke="#64748B" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(182.73, 17.63)">
+      <text font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#15803D" xml:space="preserve"><tspan x="0" y="15.04">Direct Me</tspan></text>
+    </g>
+    <g transform="translate(283.44, 13.74)">
+      <path d="M10.38 0L64.37 0L74.75 12.76L64.37 25.52L10.38 25.52L0 12.76L10.38 0Z" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(306.02, 19.59)">
+      <text font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#14532D" xml:space="preserve"><tspan x="1.05" y="12">GPS</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(7.25, 492.25)">
+    <rect width="380" height="295" rx="9.95" ry="9.95" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+  </g>
+  <g transform="translate(142.25, 336.25)"/>
+  <g transform="translate(239.25, 81.25)"/>
+  <g transform="translate(249.25, 25.25)">
+    <path d="M20.5 3.49C18.27 1.25 15.22 -0.01 12.05 0C5.46 0 0.1 5.34 0.1 11.89C0.1 13.99 0.65 16.03 1.69 17.83L0 24L6.33 22.34C8.08 23.29 10.05 23.8 12.05 23.8C18.63 23.8 24 18.46 24 11.9C24 8.72 22.76 5.74 20.5 3.49ZM12.05 21.78C10.26 21.78 8.51 21.3 6.98 20.4L6.62 20.18L2.86 21.17L3.86 17.52L3.62 17.15C2.63 15.58 2.1 13.75 2.1 11.89C2.1 6.44 6.56 2 12.04 2C14.69 2 17.19 3.04 19.06 4.91C20.92 6.76 21.97 9.28 21.96 11.9C21.99 17.35 17.52 21.78 12.05 21.78ZM17.5 14.39C17.2 14.24 15.73 13.52 15.46 13.42C15.18 13.32 14.99 13.27 14.79 13.56C14.58 13.86 14.01 14.53 13.85 14.72C13.68 14.93 13.5 14.95 13.19 14.8C12.89 14.65 11.93 14.33 10.79 13.32C9.9 12.53 9.31 11.56 9.13 11.26C8.96 10.96 9.11 10.8 9.26 10.64C9.39 10.51 9.56 10.3 9.71 10.13C9.85 9.96 9.91 9.83 10.01 9.64C10.11 9.43 10.06 9.26 9.99 9.12C9.91 8.98 9.31 7.51 9.07 6.91C8.83 6.34 8.57 6.41 8.39 6.4L7.82 6.4C7.61 6.4 7.3 6.47 7.02 6.77C6.75 7.07 5.98 7.79 5.98 9.25C5.98 10.72 7.06 12.13 7.2 12.32C7.34 12.53 9.31 15.53 12.3 16.81C13.01 17.12 13.57 17.3 14 17.44C14.71 17.66 15.36 17.63 15.88 17.56C16.46 17.47 17.66 16.84 17.9 16.14C18.15 15.44 18.15 14.86 18.07 14.72C17.98 14.59 17.8 14.53 17.5 14.39Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+  </g>
+</svg>
