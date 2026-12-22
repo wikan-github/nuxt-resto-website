@@ -36,7 +36,7 @@
     width: 320px;
     min-width: 200px;
     max-width: 60vw;
-    resize: horizontal;
+    resize: none;
     overflow: auto;
     background: #fff;
     border-right: 3px solid var(--green);
@@ -65,8 +65,20 @@
   nav.toc .sub a { font-size: 0.84rem; color: #145a3a; }
   nav.toc li.hidden { display: none; }
 
+  /* Draggable splitter between TOC and content */
+  .splitter {
+    width: 6px; flex-shrink: 0; cursor: col-resize; position: relative;
+    touch-action: none;
+  }
+  .splitter::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+    width: 2px; transform: translateX(-50%); background: var(--border);
+  }
+  .splitter:hover::after, body.resizing .splitter::after { background: var(--green); }
+  body.resizing { cursor: col-resize; user-select: none; }
+
   main {
-    flex: 1; overflow: auto; padding: 2rem 2.25rem 3rem; max-width: 1100px;
+    flex: 1; overflow: auto; padding: 2rem 2.25rem 3rem; max-width: none; min-width: 0;
   }
   h1 { font-size: 1.8rem; color: var(--green); margin-bottom: 0.35rem; }
   .subtitle { color: var(--muted); margin-bottom: 1.25rem; }
@@ -95,6 +107,9 @@
   .tag-sev-med { background: #fef3c7; color: #92400e; }
   .tag-sev-low { background: #e0e7ff; color: #3730a3; }
   .tag-sev-info { background: #e5e7eb; color: #374151; }
+  .tag-done { background: #dcfce7; color: #166534; }
+  .tag-open { background: #fef9c3; color: #854d0e; }
+  .status { font-size: 0.92rem; background: #f8fafc; border-left: 3px solid #94a3b8; padding: 0.45rem 0.7rem; border-radius: 4px; }
   table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 0.9rem; font-size: 0.92rem; }
   th, td { border: 1px solid var(--border); padding: 0.45rem 0.55rem; text-align: left; vertical-align: top; }
   th { background: #f3f4f6; font-weight: 600; }
@@ -107,6 +122,7 @@
     body { flex-direction: column; height: auto; overflow: auto; }
     nav.toc { width: 100%; max-width: none; resize: vertical; height: 40vh; border-right: none; border-bottom: 3px solid var(--green); }
     main { overflow: visible; }
+    .splitter { display: none; }
   }
 </style>
 </head>
@@ -129,7 +145,6 @@
     <li data-target="usage-dynamic" class="sub"><a href="#usage-dynamic">Dynamic props &amp; resets</a></li>
     <li data-target="usage-placeholder" class="sub"><a href="#usage-placeholder">Placeholder &amp; runtime fallback</a></li>
     <li data-target="features" class="has-sub"><a href="#features">Feature list</a></li>
-    <li data-target="features-fallback" class="sub"><a href="#features-fallback">A/B/C fallback chain</a></li>
     <li data-target="features-state" class="sub"><a href="#features-state">State &amp; render model</a></li>
     <li data-target="features-util" class="sub"><a href="#features-util">Runtime placeholder util</a></li>
     <li data-target="gotchas" class="has-sub"><a href="#gotchas">Gotchas &amp; warnings</a></li>
@@ -141,8 +156,12 @@
     <li data-target="fix-medium" class="sub"><a href="#fix-medium">Medium / robustness &amp; UX</a></li>
     <li data-target="fix-low" class="sub"><a href="#fix-low">Low / cleanup &amp; API</a></li>
     <li data-target="verification"><a href="#verification">Verification checklist</a></li>
+    <li data-target="usage-example"><a href="#usage-example">Usage Example</a></li>
+    <li data-target="handler-flow"><a href="#handler-flow">Error Handler Flow</a></li>
   </ul>
 </nav>
+
+<div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize table of contents" title="Drag to resize · double-click to reset"></div>
 
 <main id="content">
   <header id="top">
@@ -162,7 +181,7 @@
       <thead><tr><th>Tier</th><th>Rendered URL comes from</th><th>When chosen</th></tr></thead>
       <tbody>
         <tr><td>1 (highest)</td><td><code>runtimePlaceholderSrc</code> (data URL)</td><td>After stage C successfully renders a runtime placeholder</td></tr>
-        <tr><td>2</td><td><code>props.fallback</code></td><td>No effective <code>src</code>, or <code>primarySrcFailed === true</code></td></tr>
+        <tr><td>2</td><td><code>props.fallback</code></td><td>No effective <code>src</code>, or <code>imgSrcFailed === true</code></td></tr>
         <tr><td>3</td><td>normalized <code>props.src</code></td><td>Normal case: <code>props.src</code> is non-empty and not marked failed</td></tr>
       </tbody>
     </table>
@@ -174,7 +193,8 @@
     <table>
       <thead><tr><th>File</th><th>Role</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td><code>app/components/base/WKPicture.vue</code></td><td>Component implementation</td><td>Exports <code>ImageSource</code> type; default export is the SFC. Uses Nuxt/Vue auto-imported <code>ref</code>, <code>computed</code>, <code>watch</code>.</td></tr>
+        <tr><td><code>app/components/base/WKPicture.vue</code></td><td>Component implementation</td><td>Default export is the SFC. Imports <code>ImageSource</code> type from <code>wk-picture.types.ts</code> (not re-exported). Uses Vue auto-imported <code>ref</code>, <code>computed</code>, <code>watch</code>.</td></tr>
+        <tr><td><code>app/components/base/wk-picture.types.ts</code></td><td>Shared types</td><td>Exports <code>ImageSource</code> (<code>srcset</code>, <code>media?</code>, <code>type?</code>, <code>sizes?</code>).</td></tr>
         <tr><td><code>app/utils/drawPlaceholderToCanvas.ts</code></td><td>Runtime placeholder generator</td><td>Builds an SVG, rasterizes via canvas, returns PNG <code>data:image/png;base64,...</code>. Requires DOM (<code>document</code>, <code>Image</code>, canvas) — must run client-side.</td></tr>
         <tr><td><code>app/components/monkey-forest/CampaignHero.vue</code></td><td>Current consumer (example)</td><td>Passes <code>:src</code>, <code>:sources</code>, <code>:alt</code>, <code>class="hero__new"</code>. As of this snapshot it uses test/missing asset paths — verify before relying on it as a canonical example.</td></tr>
         <tr><td><code>public/images/placeholder.svg</code></td><td>Default fallback asset</td><td>Default <code>fallback</code> prop value is <code>/images/placeholder.svg</code>. If this 404s, stage C attempts the runtime canvas placeholder.</td></tr>
@@ -256,11 +276,32 @@ import WKPicture from '~/components/base/WKPicture.vue'
             <td>No</td>
             <td>Forwarded to <code>&lt;img&gt;</code>.</td>
           </tr>
+          <tr>
+            <td class="k"><code>fetchpriority</code></td>
+            <td><code>'high' | 'low' | 'auto'</code></td>
+            <td><code>'auto'</code></td>
+            <td>No</td>
+            <td>Forwarded to <code>&lt;img&gt;</code>. Use <code>'high'</code> for above-the-fold/LCP images.</td>
+          </tr>
+          <tr>
+            <td class="k"><code>width</code></td>
+            <td><code>number | string</code></td>
+            <td><code>undefined</code></td>
+            <td>No</td>
+            <td>Forwarded to <code>&lt;img width&gt;</code>. Intrinsic pixel width, used by the browser to reserve space. Not validated by the component.</td>
+          </tr>
+          <tr>
+            <td class="k"><code>height</code></td>
+            <td><code>number | string</code></td>
+            <td><code>undefined</code></td>
+            <td>No</td>
+            <td>Forwarded to <code>&lt;img height&gt;</code>. Intrinsic pixel height, paired with <code>width</code>. Not validated by the component.</td>
+          </tr>
         </tbody>
       </table>
 
       <h4><code>ImageSource</code> type</h4>
-      <p>Exported from <code>WKPicture.vue</code>:</p>
+      <p>Didefinisikan di <code>app/components/base/wk-picture.types.ts</code> dan diimpor dengan <code>import type</code>. Tidak diekspor ulang dari <code>WKPicture.vue</code>:</p>
       <pre><code>export type ImageSource = {
   srcset: string; // required — comma-separated candidate list
   media?: string;  // e.g. "(min-width: 768px)"
@@ -280,7 +321,7 @@ import WKPicture from '~/components/base/WKPicture.vue'
       <p><strong>Behavior:</strong></p>
       <ul>
         <li><code>src</code> loads → shown.</li>
-        <li><code>src</code> 404s → stage B sets <code>primarySrcFailed</code>, <code>resolvedImgSrc</code> becomes <code>fallback</code>, <code>&lt;img&gt;</code> retried.</li>
+        <li><code>src</code> 404s → stage B sets <code>imgSrcFailed</code>, <code>resolvedImgSrc</code> becomes <code>fallback</code>, <code>&lt;img&gt;</code> retried.</li>
         <li><code>fallback</code> 404s → stage C generates a runtime placeholder data URL with <code>alt</code> as title.</li>
         <li><code>src</code> is empty/null/whitespace → <code>fallback</code> is used immediately (no error event required).</li>
       </ul>
@@ -289,7 +330,8 @@ import WKPicture from '~/components/base/WKPicture.vue'
     <section id="usage-sources" data-searchable>
       <h3>Example: responsive &lt;picture&gt; sources</h3>
       <pre><code>&lt;script setup lang="ts"&gt;
-import WKPicture, { type ImageSource } from '~/components/base/WKPicture.vue'
+import WKPicture from '~/components/base/WKPicture.vue'
+import type { ImageSource } from '~/components/base/wk-picture.types'
 
 const heroSources: ImageSource[] = [
   {
@@ -336,7 +378,8 @@ const heroSources: ImageSource[] = [
       <ul>
         <li>Set <code>loading="eager"</code> for above-the-fold/LCP imagery.</li>
         <li><code>alt</code> should be meaningful (and localized if the image conveys content) — it is also used as the runtime placeholder title.</li>
-        <li><strong>Not currently supported as props:</strong> <code>fetchpriority</code>, <code>width</code>, <code>height</code>. These matter for LCP prioritization and CLS reservation on 4G; see <a href="#fix-low">proposed fixes</a> if needed.</li>
+        <li><code>fetchpriority="high"</code> juga tersedia untuk memberi prioritas unduhan gambar LCP.</li>
+        <li><code>width</code> dan <code>height</code> (pixel asli) tersedia untuk mencadangkan ruang. Nilainya tidak divalidasi komponen, jadi isi dengan bilangan bulat positif.</li>
       </ul>
       <p class="muted">Real consumer in repo: <code>app/components/monkey-forest/CampaignHero.vue</code> (currently in test state with non-existent <code>*x.webp</code> paths and <code>loading="lazy"</code> — treat as integration reference, not a production-ready example).</p>
     </section>
@@ -358,61 +401,28 @@ function swap() { src.value = '/images/b.webp' }
       <p><strong>Reset behavior:</strong> a watcher on <code>[props.src, props.sources]</code> (non-deep, non-immediate) resets:</p>
       <ul>
         <li><code>runtimePlaceholderSrc = ''</code></li>
-        <li><code>primarySrcFailed = false</code></li>
-        <li><code>failedImgSrc = ''</code></li>
+        <li><code>imgSrcFailed = false</code></li>
+        <li><code>failedSelectedImgUrl = ''</code></li>
         <li><code>pictureSourceFailed = false</code></li>
-        <li><code>retryKey = 0</code></li>
       </ul>
-      <p>So after a failure, changing <code>src</code> (or replacing the <code>sources</code> array reference) gives the component a clean slate to try again.</p>
-      <div class="warn"><strong>Reference identity matters:</strong> because the watcher is not deep, mutating the same <code>sources</code> array in-place (e.g. <code>push</code>, <code>[0].srcset = ...</code>) or passing a new inline array literal on every render may not trigger the intended reset. Pass a stable array and replace its reference when the set of sources changes.</div>
+      <p><code>retryKey</code> sengaja <strong>tidak</strong> direset, supaya <code>&lt;img&gt;</code> tidak dipakai ulang oleh Vue.</p>
+      <p>So after a failure, changing <code>src</code> (or changing the <em>isi</em> of <code>sources</code>) gives the component a clean slate to try again.</p>
+      <div class="warn"><strong>Identitas referensi tidak lagi menentukan reset:</strong> watcher membandingkan <code>sourcesKey</code> (hasil <code>JSON.stringify(props.sources)</code>). Array baru dengan isi sama, misalnya array inline dari parent, tidak memicu reset. Perubahan isi, seperti mengganti URL atau menambah item, memicu reset.</div>
     </section>
 
     <section id="usage-placeholder" data-searchable>
       <h3>Placeholder &amp; runtime fallback</h3>
       <p><strong>Static fallback file (tier 2):</strong> default is <code>/images/placeholder.svg</code>. Override with <code>fallback</code> when a domain-specific placeholder is preferred.</p>
-      <p><strong>Runtime placeholder (tier 3, terminal):</strong> if the URL that ends up being requested still fails at stage C, <code>handleError</code> calls:</p>
+      <p><strong>Runtime placeholder (tier 1, terminal):</strong> if the URL that ends up being requested still fails at stage C, <code>handleError</code> calls:</p>
       <pre><code>const placeholderSrc = await drawPlaceholderToCanvas(el, { title: el.alt });</code></pre>
-      <p>The util (<code>app/utils/drawPlaceholderToCanvas.ts</code>) generates an SVG label, decodes it through an <code>Image</code>, draws to a <code>&lt;canvas&gt;</code>, and returns <code>canvas.toDataURL('image/png')</code>. Defaults inside the util: background <code>#efefef</code>, title format <code>uppercase</code>, title color <code>#7a7a7a</code>, canvas size derived from the element (with fallbacks/clamps).</p>
-      <div class="info"><strong>Why async:</strong> stage C awaits image decode and canvas work, so it includes a stale-input guard — if <code>props.src</code>, <code>props.fallback</code>, or <code>failedImgSrc</code> changed while awaiting, the generated placeholder is discarded to avoid flashing a stale result.</div>
+      <p>The util (<code>app/utils/drawPlaceholderToCanvas.ts</code>) generates an SVG label, decodes it through an <code>Image</code>, draws to a <code>&lt;canvas&gt;</code>, and returns <code>canvas.toDataURL('image/png')</code>. Defaults inside the util: background <code>#1f2a24</code>, title <code>'Image unavailable'</code> (formatted as <code>title-case</code>), title color <code>#ffffff</code>. Canvas size comes from <code>img.clientWidth</code>/<code>clientHeight</code> with fallback <code>640</code> × <code>360</code>, and no maximum clamp.</p>
+      <div class="info"><strong>Why async:</strong> stage C awaits image decode and canvas work, so it includes a stale-input guard. If <code>props.src</code> (normalized), <code>props.fallback</code>, or <code>failedSelectedImgUrl</code> changed while awaiting, the generated placeholder is discarded to avoid flashing a stale result.</div>
     </section>
   </section>
 
   <section id="features" data-searchable>
     <h2>Feature list</h2>
 
-    <section id="features-fallback" data-searchable>
-      <h3>A/B/C fallback chain (<code>handleError</code>)</h3>
-      <table>
-        <thead><tr><th>Step</th><th>Trigger (as implemented)</th><th>State changes</th><th>Effect</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><strong>Guard 0</strong></td>
-            <td><code>runtimePlaceholderSrc</code> is set and <code>imgUrl (el.currentSrc)</code> equals it</td>
-            <td>none</td>
-            <td>Logs error and returns. Prevents infinite regeneration if the generated placeholder itself fails to load.</td>
-          </tr>
-          <tr>
-            <td><strong>Stage A</strong><br/><span class="muted">source failed</span></td>
-            <td><code>props.sources.length &gt; 0</code> &amp;&amp; <code>!pictureSourceFailed</code> &amp;&amp; <code>imgUrl !== el.src</code></td>
-            <td><code>pictureSourceFailed = true</code>, <code>retryKey++</code></td>
-            <td>Removes <code>&lt;source&gt;</code> elements (<code>v-if</code> off) and recreates <code>&lt;img&gt;</code> via <code>:key</code> so browser re-runs selection against <code>&lt;img src&gt;</code>.</td>
-          </tr>
-          <tr>
-            <td><strong>Stage B</strong><br/><span class="muted">primary src failed</span></td>
-            <td><code>primarySrcAtFailure</code> (trimmed <code>props.src</code>) is non-empty &amp;&amp; <code>imgUrl === el.src</code> &amp;&amp; <code>el.src !== fallbackUrl</code></td>
-            <td><code>failedImgSrc = imgUrl</code>, <code>primarySrcFailed = true</code>, <code>retryKey++</code></td>
-            <td><code>resolvedImgSrc</code> switches to <code>props.fallback</code>; <code>&lt;img&gt;</code> retries with fallback URL.</td>
-          </tr>
-          <tr>
-            <td><strong>Stage C</strong><br/><span class="muted">last resort</span></td>
-            <td>Anything not handled by A/B (fallback failed, no primary src, or other)</td>
-            <td><code>failedImgSrc = imgUrl</code>; on success + stale-check pass: <code>runtimePlaceholderSrc = dataUrl</code>, <code>retryKey++</code></td>
-            <td>Generates runtime placeholder (PNG data URL). Rendered at tier 1 of <code>resolvedImgSrc</code>.</td>
-          </tr>
-        </tbody>
-      </table>
-      <p><strong>URL comparison model:</strong> <code>imgUrl</code> is <code>el.currentSrc</code> (absolute). Stage A/B compare against <code>el.src</code> (absolute DOM-reflected URL). Stage B compares the fallback by normalizing it with <code>new URL(fallbackSrc, el.ownerDocument.baseURI).href</code> so relative fallbacks can be compared correctly.</p>
-    </section>
 
     <section id="features-state" data-searchable>
       <h3>State &amp; render model</h3>
@@ -420,17 +430,18 @@ function swap() { src.value = '/images/b.webp' }
         <thead><tr><th>Ref / computed</th><th>Type / shape</th><th>Purpose</th></tr></thead>
         <tbody>
           <tr><td><code>runtimePlaceholderSrc</code></td><td><code>string</code></td><td>Generated data URL (tier 1). Set only in stage C on success.</td></tr>
-          <tr><td><code>primarySrcFailed</code></td><td><code>boolean</code></td><td>Marks declared <code>props.src</code> as failed so <code>resolvedImgSrc</code> returns fallback.</td></tr>
-          <tr><td><code>failedImgSrc</code></td><td><code>string</code></td><td>Records last failed URL; written in B/C and reset on watcher. <strong>Not read by render logic</strong> (used in stage C stale guard and indirectly as diagnostic context).</td></tr>
+          <tr><td><code>imgSrcFailed</code></td><td><code>boolean</code></td><td>Menandai <code>props.src</code> utama gagal (Stage B), sehingga <code>resolvedImgSrc</code> mengembalikan <code>props.fallback</code>.</td></tr>
+          <tr><td><code>failedSelectedImgUrl</code></td><td><code>string</code></td><td>Menyimpan <code>el.currentSrc</code> dari error terakhir (Stage B dan C). Tidak dipakai untuk render. Dibaca oleh guard stale di Stage C dan log dev. Direset oleh watcher.</td></tr>
           <tr><td><code>pictureSourceFailed</code></td><td><code>boolean</code></td><td>Disables rendering of <code>&lt;source&gt;</code> elements once any source path has failed.</td></tr>
-          <tr><td><code>retryKey</code></td><td><code>number</code> (starts at 0)</td><td><code>:key</code> on <code>&lt;img&gt;</code>; increment forces a fresh element so browser reselects/reloads.</td></tr>
+          <tr><td><code>retryKey</code></td><td><code>number</code> (starts at 0)</td><td><code>:key</code> on <code>&lt;img&gt;</code>; increment forces a fresh element so browser reselects/reloads. Tidak direset oleh watcher, agar key tidak pernah dipakai ulang.</td></tr>
           <tr><td><code>normalizedImgSrc</code></td><td>computed <code>string</code></td><td><code>props.src?.trim() || ''</code>.</td></tr>
+          <tr><td><code>sourcesKey</code></td><td>computed <code>string</code></td><td><code>JSON.stringify(props.sources)</code>. Dipakai sebagai dependensi watcher agar perubahan isi <code>sources</code> terdeteksi, sementara array inline dengan isi sama tidak memicu reset.</td></tr>
           <tr><td><code>shouldRenderPictureSources</code></td><td>computed <code>boolean</code></td><td><code>sources.length &gt; 0 &amp;&amp; !pictureSourceFailed</code>.</td></tr>
-          <tr><td><code>resolvedImgSrc</code></td><td>computed <code>string</code></td><td>Priority: runtime placeholder → (<code>!src || primarySrcFailed ? fallback : src</code>).</td></tr>
+          <tr><td><code>resolvedImgSrc</code></td><td>computed <code>string</code></td><td>Priority: runtime placeholder → (<code>!src || imgSrcFailed ? fallback : src</code>).</td></tr>
         </tbody>
       </table>
-      <p><strong>Template highlights:</strong> <code>&lt;source&gt;</code> list is <code>v-if="shouldRenderPictureSources"</code> with <code>:key="i"</code>. <code>&lt;img&gt;</code> binds <code>:key="retryKey"</code>, <code>:src="resolvedImgSrc"</code>, required <code>:alt</code>, optional <code>sizes/loading/decoding</code>, and hooks <code>@error="handleError"</code>, <code>@load="handleLoad"</code>.</p>
-      <p><strong>Prop-change reset:</strong> watcher on <code>() =&gt; [props.src, props.sources]</code> resets all failure/runtime state and <code>retryKey</code> to 0.</p>
+      <p><strong>Template highlights:</strong> <code>&lt;source&gt;</code> list is <code>v-if="shouldRenderPictureSources"</code> with <code>:key="i"</code>. <code>&lt;img&gt;</code> binds <code>:key="retryKey"</code>, <code>:src="resolvedImgSrc"</code>, <code>:alt</code>, optional <code>sizes/loading/decoding/fetchpriority/width/height</code>, and hooks <code>@error="handleError"</code>, <code>@load="handleLoad"</code>.</p>
+      <p><strong>Prop-change reset:</strong> watcher on <code>[() =&gt; props.src, sourcesKey]</code> mereset <code>failedSelectedImgUrl</code>, <code>runtimePlaceholderSrc</code>, <code>imgSrcFailed</code>, dan <code>pictureSourceFailed</code>. <code>retryKey</code> sengaja tidak direset.</p>
     </section>
 
     <section id="features-util" data-searchable>
@@ -438,9 +449,11 @@ function swap() { src.value = '/images/b.webp' }
       <ul>
         <li><strong>API:</strong> <code>drawPlaceholderToCanvas(img: HTMLImageElement, options?: PlaceholderOptions): Promise&lt;string&gt;</code></li>
         <li><strong>Options:</strong> <code>backgroundColor</code>, <code>title</code>, <code>titleFormat</code> (<code>'uppercase' | 'lowercase' | 'title-case'</code>), <code>titleColor</code>.</li>
-        <li><strong>Size inference:</strong> uses <code>img.getAttribute('width'|'height')</code>, <code>clientWidth/Height</code>, and a 3:2 aspect fallback; clamps width <code>120..2400</code>, height <code>120..1600</code>.</li>
-        <li><strong>Rendering:</strong> creates SVG markup with escaped/wrapped title, loads it as a blob URL into an <code>Image</code>, draws to a 2D canvas, returns PNG data URL, revokes object URL in <code>finally</code>.</li>
-        <li><strong>Failure modes:</strong> throws on missing canvas context, image decode error, or empty <code>toDataURL</code> result.</li>
+        <li><strong>Size inference:</strong> memakai <code>img.clientWidth</code> dan <code>img.clientHeight</code>, dengan fallback <code>640</code> dan <code>360</code> jika nilainya 0, lalu dibulatkan dan minimal 1 px. Atribut <code>width</code>/<code>height</code> pada <code>&lt;img&gt;</code> <strong>tidak</strong> dibaca, dan tidak ada clamp ukuran maksimum.</li>
+        <li><strong>Font:</strong> ukuran judul awal <code>min(44, width × 0.055, height × 0.12)</code>, minimal 12, lalu dikecilkan satu per satu sampai baris judul muat di 60% tinggi (berhenti di 8 px).</li>
+        <li><strong>Rendering:</strong> membuat markup SVG dengan judul yang di-escape dan dibungkus per kata (<code>wrapTitle</code>), lalu memuatnya sebagai <em>data URL</em> <code>image/svg+xml</code> ke <code>Image</code> dan menunggu <code>decode()</code>. Hasilnya digambar ke canvas 2D, lalu dikembalikan sebagai <code>canvas.toDataURL('image/png')</code>. Tidak ada blob URL dan tidak ada <code>URL.revokeObjectURL</code>.</li>
+        <li><strong>Defaults:</strong> <code>backgroundColor = '#1f2a24'</code>, <code>title = 'Image unavailable'</code>, <code>titleFormat = 'title-case'</code>, <code>titleColor = '#ffffff'</code>.</li>
+        <li><strong>Failure modes:</strong> melempar error jika 2D context canvas tidak tersedia (<code>Canvas 2D context is unavailable.</code>) atau jika <code>decode()</code> gagal pada SVG. Tidak ada pengecekan khusus untuk hasil <code>toDataURL</code> yang kosong.</li>
       </ul>
     </section>
   </section>
@@ -462,25 +475,26 @@ function swap() { src.value = '/images/b.webp' }
     <section id="gotchas-component" data-searchable>
       <h3>Component-specific behavior</h3>
       <ul>
-        <li><strong>One source failure disables <em>all</em> sources for the instance.</strong> After stage A sets <code>pictureSourceFailed</code>, the component stops rendering every <code>&lt;source&gt;</code> until <code>props.src</code> or <code>props.sources</code> identity changes. This is intentional for simplicity but means one bad breakpoint degrades the rest.</li>
+        <li><strong>One source failure disables <em>all</em> sources for the instance.</strong> After stage A or B sets <code>pictureSourceFailed</code>, the component stops rendering every <code>&lt;source&gt;</code> until <code>props.src</code> or isi <code>props.sources</code> changes. This is intentional for simplicity but means one bad breakpoint degrades the rest.</li>
         <li><strong>Failure is sticky within a prop state.</strong> There is no automatic retry on network recovery; only a prop change (watcher) resets state.</li>
         <li><strong><code>sizes</code> prop on <code>&lt;img&gt;</code> is effectively inert here.</strong> The <code>&lt;img&gt;</code> has no <code>srcset</code>, so <code>&lt;img sizes&gt;</code> does not influence selection. Use <code>ImageSource.sizes</code> for source candidates when applicable.</li>
-        <li><strong><code>sources</code> watcher is not deep and compares references.</strong> In-place mutation or inline array literals can skip the reset, leaving stale failure flags against new content. Prefer replacing the array reference.</li>
-        <li><strong>No <code>width</code>/<code>height</code>/<code>fetchpriority</code>/<code>class</code>-passthrough prop API.</strong> Layout sizing/priority must be handled via CSS/attributes outside the declared prop surface today (attributes may fall through depending on usage, but are not part of the contract). See fixes.</li>
+        <li><strong><code>sources</code> watcher compares isi, not reference.</strong> Perubahan isi (misalnya URL berubah atau item ditambah) memicu reset. Array baru dengan isi sama tidak memicu reset. Mutasi in-place pada array reaktif biasanya juga terdeteksi, karena <code>JSON.stringify</code> membaca seluruh isi.</li>
+        <li><strong>Belum ada prop <code>fit</code>/<code>natural</code>.</strong> Gaya gambar diatur lewat CSS <code>.app-image</code> (<code>object-fit: cover</code>, <code>width/height: 100%</code>). Atribut <code>class</code> yang diberikan ke <code>WKPicture</code> diterapkan ke elemen <code>&lt;picture&gt;</code>, bukan ke <code>&lt;img&gt;</code>.</li>
         <li><strong>Alt text becomes placeholder title.</strong> Stage C passes <code>{ title: el.alt }</code> to the util; very long or missing alt strings affect the generated placeholder's readability.</li>
         <li><strong>Runtime placeholder is a PNG data URL.</strong> Large dimensions increase string size; this is a terminal fallback, not a primary delivery format.</li>
-        <li><strong>Stage B increments <code>retryKey</code> even though <code>src</code> changes.</strong> Redundant but harmless given <code>resolvedImgSrc</code> flips from primary to fallback.</li>
+        <li><strong>Stage B also increments <code>retryKey</code>.</strong> <code>&lt;img&gt;</code> dibuat ulang agar memuat fallback yang sudah dipilih <code>resolvedImgSrc</code>.</li>
       </ul>
     </section>
 
     <section id="gotchas-dev" data-searchable>
       <h3>Dev console &amp; diagnostics</h3>
       <ul>
-        <li><code>console.error/warn/log</code> calls are gated by <code>import.meta.dev</code> in <code>handleError</code>/<code>handleLoad</code>.</li>
-        <li>Stage A emits an error including the failed URL and the retry target (<code>resolvedImgSrc</code> at that moment).</li>
-        <li>Stage B/C emit an error for the failed <code>resolvedImgSrc</code>.</li>
-        <li>Stage C emits <code>console.warn</code> ("Both image sources failed; rendering a runtime placeholder.") on success path and <code>console.error</code> if placeholder rendering throws.</li>
-        <li><strong><code>handleLoad</code> logs the loaded URL in dev</strong>, including full <code>data:image/png;base64,...</code> strings for runtime placeholders — this can be very noisy.</li>
+        <li>Sebagian besar <code>console.*</code> di <code>handleError</code>/<code>handleLoad</code> dibungkus <code>import.meta.dev</code>. Pengecualiannya adalah <code>console.warn</code> di <code>catch</code> Stage C (lihat di bawah).</li>
+        <li>Stage A emits <code>console.error</code> ("Stage A: WKPicture failed load") with the failed <code>el.currentSrc</code>.</li>
+        <li>Stage B emits <code>console.error</code> ("Stage B: ...") with the failed <code>selectedImgUrl</code>. Stage C emits <code>console.error</code> ("Stage C: ...") with <code>failedSelectedImgUrl</code> sebelum placeholder dibuat.</li>
+        <li>Guard 0 emits <code>console.error</code> ("Runtime placeholder image failed to load.") lalu berhenti.</li>
+        <li>Kegagalan membuat placeholder ditangkap di <code>catch</code> dan dicatat dengan <code>console.warn</code> ("WKPicture Could not render the runtime placeholder."). Pesan ini <strong>tidak</strong> dibungkus <code>import.meta.dev</code>, sehingga tampil juga di production.</li>
+        <li><strong><code>handleLoad</code> logs the loaded URL in dev</strong> dengan <code>console.log</code>. Data URL dipotong menjadi 32 karakter pertama beserta panjang aslinya.</li>
         <li>On a broken image, the browser may also emit its own network/console errors (404) independent of component logging.</li>
       </ul>
     </section>
@@ -488,43 +502,13 @@ function swap() { src.value = '/images/b.webp' }
 
   <section id="fixes" data-searchable>
     <h2>Fixes needing implementation (with proposed fixes)</h2>
-    <p>The items below are grounded in the current code. Each includes impact, location, and a concrete proposed change. Severity is about correctness/robustness for a production funnel, not just style.</p>
+    <p>Daftar ini berisi item yang <span class="tag tag-open">Terbuka</span>, yaitu belum diterapkan di <code>WKPicture.vue</code> atau <code>drawPlaceholderToCanvas.ts</code>. Setiap item menjelaskan dampak, lokasi, dan usulan perubahan.</p>
 
     <section id="fix-high" data-searchable>
       <h3>High / correctness</h3>
 
-      <h4><span class="tag tag-sev-high">High</span> 1. Guard 0 keys on <code>el.currentSrc</code> (can miss empty selection) — loop/extra work risk</h4>
-      <p><strong>Where:</strong> <code>handleError</code>, guard 0.</p>
-      <p><strong>Issue:</strong> the terminal guard checks <code>imgUrl === runtimePlaceholderSrc.value</code> where <code>imgUrl = el.currentSrc || ''</code>. If the runtime placeholder somehow fails with an empty <code>currentSrc</code>, the guard won't match and stage C may attempt regeneration (<code>retryKey++</code>) repeatedly. <code>el.src</code> reflects the attribute/data URL and is a stable identity check for the active element.</p>
-      <p><strong>Proposed fix:</strong></p>
-      <pre><code>// Guard 0 — terminal: runtime placeholder itself failed
-if (runtimePlaceholderSrc.value &amp;&amp; el.src === runtimePlaceholderSrc.value) {
-  if (import.meta.dev) {
-    console.error('[WKPicture] Runtime placeholder image failed to load.');
-  }
-  return;
-}</code></pre>
-
-      <h4><span class="tag tag-sev-high">High</span> 2. <code>new URL(fallbackSrc, ...)</code> is outside <code>try</code> — possible unhandled rejection</h4>
-      <p><strong>Where:</strong> stage B, before the <code>if</code> that decides stage B vs C.</p>
-      <p><strong>Issue:</strong> <code>handleError</code> is <code>async</code>. A malformed/unsupported <code>props.fallback</code> (or an unexpected base URI edge case) can throw synchronously from <code>new URL(...)</code>, resulting in an unhandled promise rejection and no fallback progression.</p>
-      <p><strong>Proposed fix:</strong> compute <code>fallbackUrl</code> defensively inside a try/catch and degrade to stage C on failure.</p>
-      <pre><code>const primarySrcAtFailure = normalizedImgSrc.value;
-let fallbackUrl = '';
-try {
-  fallbackUrl = new URL(props.fallback, el.ownerDocument.baseURI).href;
-} catch {
-  // Malformed fallback URL — skip stage B comparison and fall through to stage C.
-  fallbackUrl = '';
-}
-
-if (primarySrcAtFailure &amp;&amp; imgUrl === el.src &amp;&amp; fallbackUrl &amp;&amp; el.src !== fallbackUrl) {
-  // stage B...
-  return;
-}
-// stage C...</code></pre>
-
-      <h4><span class="tag tag-sev-high">High</span> 3. Runtime placeholder can render at alt-text/broken-image height (util sizing)</h4>
+      <h4><span class="tag tag-open">Terbuka</span> 3. Runtime placeholder can render at alt-text/broken-image height (util sizing)</h4>
+      <p class="status"><strong>Status:</strong> belum diterapkan. <code>drawPlaceholderToCanvas</code> masih memakai <code>img.clientWidth || 640</code> dan <code>img.clientHeight || 360</code>, tanpa pengecekan <code>getBoundingClientRect</code>, atribut, container, atau clamp.</p>
       <p><strong>Where:</strong> <code>app/utils/drawPlaceholderToCanvas.ts</code> (<code>width</code>/<code>height</code> inference from <code>img.clientWidth/clientHeight</code> and attribute fallbacks).</p>
       <p><strong>Issue:</strong> stage C runs after an image error. A broken <code>&lt;img&gt;</code> often has a small intrinsic/layout height (e.g. alt-text line height) rather than the intended media box, especially when height is percentage/auto in CSS. That can produce a very thin placeholder instead of a usable block.</p>
       <p><strong>Proposed fix (pragmatic):</strong> prefer layout/attribute/container signals and enforce a sane minimum aspect-aware height. One approach:</p>
@@ -544,68 +528,13 @@ const width = Math.max(120, Math.min(baseW, 2400));
 const height = Math.max(120, Math.min(baseH, 1600));</code></pre>
       <p class="muted">Exact thresholds depend on design intent; the key is to avoid trusting a collapsed broken-image box. Consider also accepting explicit <code>width/height</code> options in the util for callers that know the intended ratio.</p>
 
-      <h4><span class="tag tag-sev-high">High</span> 4. Stage C does not disable sources — extra request in collision/re-entry paths</h4>
-      <p><strong>Where:</strong> stage C body (after generating placeholder).</p>
-      <p><strong>Issue:</strong> in some paths (e.g. stage A skipped because <code>imgUrl === el.src</code> in a same-URL collision case, or any future re-entry where <code>pictureSourceFailed</code> is still false), <code>&lt;source&gt;</code> elements may remain in the DOM. Even when <code>resolvedImgSrc</code> becomes a data URL, a surviving matching <code>&lt;source&gt;</code> can win selection and trigger another error before A cleans up — self-healing but wasteful.</p>
-      <p><strong>Proposed fix:</strong> force sources off when committing a terminal placeholder.</p>
-      <pre><code>if (/* stale checks pass */) {
-  pictureSourceFailed.value = true; // ensure no &lt;source&gt; can compete with the placeholder
-  runtimePlaceholderSrc.value = placeholderSrc;
-  retryKey.value++;
-}</code></pre>
     </section>
 
     <section id="fix-medium" data-searchable>
       <h3>Medium / robustness &amp; UX</h3>
 
-      <h4><span class="tag tag-sev-med">Medium</span> 5. <code>retryKey</code> starts at 0 — potential duplicate-key warning</h4>
-      <p><strong>Where:</strong> <code>const retryKey = ref(0)</code> and template <code>:key="retryKey"</code> on <code>&lt;img&gt;</code>.</p>
-      <p><strong>Issue:</strong> <code>&lt;source&gt;</code> nodes are rendered in a <code>v-if</code> block and the <code>&lt;img&gt;</code> is a sibling under <code>&lt;picture&gt;</code>. Depending on compiled structure, key <code>0</code> can collide with compiler-generated fragment/vnode keys in dev warnings. It is low-risk behaviorally but noisy.</p>
-      <p><strong>Proposed fix:</strong></p>
-      <pre><code>const retryKey = ref(1);
-// watcher reset: retryKey.value = 1;</code></pre>
-
-      <h4><span class="tag tag-sev-med">Medium</span> 6. <code>handleLoad</code> logs full data URLs in dev</h4>
-      <p><strong>Where:</strong> <code>handleLoad</code>.</p>
-      <p><strong>Issue:</strong> runtime placeholders produce large base64 PNG data URLs; logging the entire string degrades devtools usability.</p>
-      <p><strong>Proposed fix:</strong></p>
-      <pre><code>function handleLoad() {
-  if (import.meta.dev) {
-    const el = (event?.target as HTMLImageElement | undefined) ?? null;
-    // If not changing the signature, just guard on the resolved src:
-    const loaded = resolvedImgSrc.value;
-    const label = loaded.startsWith('data:')
-      ? `${loaded.slice(0, 32)}… (${loaded.length} chars)`
-      : loaded;
-    console.log(`[WKPicture] image loaded: ${label}`);
-  }
-}</code></pre>
-      <p class="muted">Alternative: accept the load event parameter: <code>function handleLoad(event: Event)</code> and log <code>(event.target as HTMLImageElement).currentSrc</code> with the same truncation.</p>
-
-      <h4><span class="tag tag-sev-med">Medium</span> 7. No guard for late events from a detached <code>&lt;img&gt;</code></h4>
-      <p><strong>Where:</strong> top of <code>handleError</code> (and optionally <code>handleLoad</code>).</p>
-      <p><strong>Issue:</strong> <code>retryKey++</code> replaces the element. A late <code>error</code>/<code>load</code> from a detached node is unlikely in the current flow but cheap to ignore.</p>
-      <p><strong>Proposed fix:</strong></p>
-      <pre><code>async function handleError(event: Event) {
-  const el = event.target as HTMLImageElement;
-  if (!el.isConnected) return;
-  // ...
-}</code></pre>
-
-      <h4><span class="tag tag-sev-med">Medium</span> 8. <code>sources</code> reset depends on reference identity, not deep changes</h4>
-      <p><strong>Where:</strong> prop watcher.</p>
-      <p><strong>Issue:</strong> in-place mutations or repeatedly recreated inline arrays can fail to reset failure state or cause unintended churn.</p>
-      <p><strong>Proposed fix (choose one, document the contract):</strong></p>
-      <pre><code>// Option A (contract): document "replace the array reference to reset".
-// Option B (defensive): deep-watch or watch a serialized key — careful of perf/cycles.
-watch(
-  () =&gt; [props.src, JSON.stringify(props.sources)] as const,
-  () =&gt; { /* reset */ }
-);
-// Option C: expose/emit nothing, but normalize in parent composables.</code></pre>
-      <p class="muted">Option A is simplest and consistent with Vue prop patterns; Option B trades simplicity for resilience. Pick one explicitly.</p>
-
-      <h4><span class="tag tag-sev-med">Medium</span> 9. Canvas SVG→raster round-trip is heavier than needed</h4>
+      <h4><span class="tag tag-open">Terbuka</span> 9. Canvas SVG→raster round-trip is heavier than needed</h4>
+      <p class="status"><strong>Status:</strong> belum diterapkan. <code>drawPlaceholderToCanvas</code> masih men-decode SVG ke <code>Image</code>, menggambar ke canvas, lalu memanggil <code>toDataURL('image/png')</code>.</p>
       <p><strong>Where:</strong> <code>drawPlaceholderToCanvas.ts</code>.</p>
       <p><strong>Issue:</strong> the util builds SVG, decodes via <code>Image</code>, draws to canvas, exports PNG data URL. For an on-page placeholder, returning an SVG data URL (or object URL) avoids rasterization cost and scaling blur while keeping implementation simple. Canvas is only necessary if a raster PNG is strictly required.</p>
       <p><strong>Proposed fix (if PNG not required):</strong></p>
@@ -617,42 +546,11 @@ return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;</code></pr
     <section id="fix-low" data-searchable>
       <h3>Low / cleanup &amp; API</h3>
 
-      <h4><span class="tag tag-sev-low">Low</span> 10. <code>failedImgSrc</code> is not used by rendering</h4>
-      <p><strong>Where:</strong> state declaration, stage B/C assignments, watcher reset, stage C stale guard.</p>
-      <p><strong>Issue:</strong> it participates in the stale guard (useful) but is otherwise not consumed. Naming/comments imply a broader role than it has.</p>
-      <p><strong>Proposed fix:</strong> either (a) rename to reflect purpose (e.g. <code>lastFailedUrlForGuard</code>) or (b) remove and capture <code>const failedAt = imgUrl</code> locally in stage C, using a separate monotonic token/counter ref if needed for async invalidation.</p>
-
-      <h4><span class="tag tag-sev-low">Low</span> 11. Header/template comments are stale or slightly misleading</h4>
+      <h4><span class="tag tag-open">Terbuka</span> 11. Header/template comments are stale or slightly misleading</h4>
+      <p class="status"><strong>Status:</strong> sebagian selesai. Header sudah menyebut <code>WKPicture.vue</code>. Masih perlu disesuaikan: komentar template (<em>sources are only considered when we have a valid src</em>), komentar CSS yang masih menyebut <code>AppImage</code>, typo seperti <em>taht</em> dan <em>componentt</em>, serta campuran bahasa pada komentar inline.</p>
       <p><strong>Examples:</strong> "AppImage.vue" in header comment (line 8) while file is <code>WKPicture.vue</code>; template comment "sources are only considered when we have a valid src" does not match the actual guard (<code>shouldRenderPictureSources</code> only checks <code>sources.length</code> and <code>!pictureSourceFailed</code>); mixed-language inline comments.</p>
       <p><strong>Proposed fix:</strong> update comments to describe current behavior (A/B/C, <code>resolvedImgSrc</code> tiers, and that source rendering is independent of <code>src</code> presence except through runtime behavior) and keep terminology consistent.</p>
 
-      <h4><span class="tag tag-sev-low">Low</span> 12. <code>ImageSource</code> is exported from a <code>.vue</code> SFC</h4>
-      <p><strong>Issue:</strong> works in many setups but can be awkward for type-only imports, tooling, and reuse outside Vue SFC context.</p>
-      <p><strong>Proposed fix:</strong> move to <code>app/components/base/wk-picture.types.ts</code> (or similar) and re-export/import as needed.</p>
-      <pre><code>// wk-picture.types.ts
-export type ImageSource = {
-  srcset: string;
-  media?: string;
-  type?: string;
-  sizes?: string;
-};</code></pre>
-
-      <h4><span class="tag tag-sev-low">Low</span> 13. Missing performance/layout props: <code>fetchpriority</code>, <code>width</code>, <code>height</code></h4>
-      <p><strong>Issue:</strong> for hero/LCP images on constrained networks, <code>fetchpriority="high"</code> and intrinsic dimensions (<code>width</code>/<code>height</code>) are important for prioritization and CLS prevention. Not exposing them limits the component as a general image primitive.</p>
-      <p><strong>Proposed fix:</strong></p>
-      <pre><code>// props
-fetchpriority?: 'high' | 'low' | 'auto';
-width?: number | string;
-height?: number | string;
-
-// template &lt;img&gt;
-:fetchpriority="fetchpriority"
-:width="width"
-:height="height"</code></pre>
-      <p class="muted">Also consider forwarding arbitrary <code>img</code> attributes via <code>useAttrs()</code> / <code>inheritAttrs</code> strategy if the component should remain flexible.</p>
-
-      <h4><span class="tag tag-sev-low">Low</span> 14. <code>primarySrcFailed</code> naming vs behavior scope</h4>
-      <p><strong>Issue:</strong> the flag means "declared src failed, so prefer fallback tier" (see stage B). After fallback also fails, stage C takes over with runtime placeholder — the flag remains conceptually true but tier 1 supersedes it. This is fine, but a name like <code>preferFallbackSrc</code> could be clearer. Pure readability; no behavior change required.</p>
     </section>
   </section>
 
@@ -666,14 +564,252 @@ height?: number | string;
         <tr><td>2</td><td>Selected source 404, valid <code>src</code></td><td>A</td><td>Sources removed, <code>src</code> renders; dev error + retry log</td></tr>
         <tr><td>3</td><td>Selected source 404, <code>src</code> 404, valid fallback</td><td>A → B</td><td>Fallback renders</td></tr>
         <tr><td>4</td><td>No sources, <code>src</code> 404, valid fallback</td><td>B</td><td>Fallback renders</td></tr>
-        <tr><td>5</td><td>Source 404, <code>src</code> 404, fallback 404</td><td>A → B → C</td><td>Runtime placeholder renders (data URL); dev warning on placeholder render</td></tr>
+        <tr><td>5</td><td>Source 404, <code>src</code> 404, fallback 404</td><td>A → B → C</td><td>Runtime placeholder renders (data URL); dev log <code>Stage C</code> (console.error) muncul sebelum placeholder dibuat</td></tr>
         <tr><td>6</td><td>Empty/missing <code>src</code>, fallback 404</td><td>C</td><td>Runtime placeholder renders</td></tr>
-        <tr><td>7</td><td>Change <code>props.src</code> after failure</td><td>watcher reset</td><td>State cleared (<code>runtimePlaceholderSrc</code>, failure flags, <code>retryKey</code>), new src attempted</td></tr>
-        <tr><td>8</td><td>Change <code>props.sources</code> by replacing array reference</td><td>watcher reset</td><td>Sources eligible again (<code>pictureSourceFailed</code> cleared)</td></tr>
+        <tr><td>7</td><td>Change <code>props.src</code> after failure</td><td>watcher reset</td><td>State cleared (<code>runtimePlaceholderSrc</code>, failure flags), <code>retryKey</code> tidak direset, new src attempted</td></tr>
+        <tr><td>8</td><td>Change isi <code>props.sources</code> (misalnya ganti URL)</td><td>watcher reset</td><td>Sources eligible again (<code>pictureSourceFailed</code> cleared)</td></tr>
+        <tr><td>9</td><td>Ganti array <code>props.sources</code> dengan isi sama (misalnya array inline dari parent)</td><td>no reset</td><td>Status kegagalan tetap; tidak ada request ulang yang tidak perlu</td></tr>
       </tbody>
     </table>
     <div class="note"><strong>Suggested automated/static checks:</strong> run <code>pnpm typecheck</code> for the repo (first run may surface unrelated issues), and inspect the Network panel for the expected request sequence (no repeated placeholder regeneration loop in case 5/6).</div>
   </section>
+
+  <section id="usage-example" data-searchable>
+    <h2>Usage Example</h2>
+    <p>Panduan ini menjelaskan cara memakai <code>WKPicture</code> di halaman dan komponen lain, beserta contoh untuk berbagai kebutuhan. Semua contoh mengacu pada API yang <strong>tersedia saat ini</strong>.</p>
+
+    <h3>API yang tersedia</h3>
+    <table>
+      <thead><tr><th>Prop</th><th>Tipe</th><th>Default</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td><code>src</code></td><td><code>string | null</code></td><td>-</td><td>URL gambar utama. Jika kosong atau <code>null</code>, komponen langsung memakai <code>fallback</code>.</td></tr>
+        <tr><td><code>alt</code></td><td><code>string</code></td><td>-</td><td>Wajib. Teks alternatif untuk aksesibilitas. Juga dipakai sebagai judul placeholder canvas.</td></tr>
+        <tr><td><code>fallback</code></td><td><code>string</code></td><td><code>/images/placeholder.svg</code></td><td>Gambar pengganti saat <code>src</code> utama gagal atau tidak ada.</td></tr>
+        <tr><td><code>sources</code></td><td><code>ImageSource[]</code></td><td><code>[]</code></td><td>Varian untuk <code>&lt;source&gt;</code>, misalnya AVIF, WebP, atau berbasis media query.</td></tr>
+        <tr><td><code>sizes</code></td><td><code>string</code></td><td>-</td><td>Petunjuk ukuran slot gambar. Efektif pada <code>&lt;source&gt;</code> melalui <code>sizes</code> di setiap item <code>sources</code>.</td></tr>
+        <tr><td><code>loading</code></td><td><code>"lazy" | "eager"</code></td><td><code>"lazy"</code></td><td>Mode pemuatan <code>&lt;img&gt;</code>.</td></tr>
+        <tr><td><code>decoding</code></td><td><code>"sync" | "async" | "auto"</code></td><td><code>"async"</code></td><td>Mode decoding <code>&lt;img&gt;</code>.</td></tr>
+        <tr><td><code>fetchpriority</code></td><td><code>"high" | "low" | "auto"</code></td><td><code>"auto"</code></td><td>Prioritas unduhan <code>&lt;img&gt;</code>. Gunakan <code>"high"</code> untuk gambar LCP seperti hero.</td></tr>
+        <tr><td><code>width</code></td><td><code>number | string</code></td><td>-</td><td>Lebar asli gambar dalam pixel. Dipakai browser untuk mencadangkan ruang. Tidak divalidasi, jadi isi dengan bilangan bulat positif.</td></tr>
+        <tr><td><code>height</code></td><td><code>number | string</code></td><td>-</td><td>Tinggi asli gambar dalam pixel. Berpasangan dengan <code>width</code> untuk menentukan rasio.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Tipe <code>ImageSource</code></h3>
+    <table>
+      <thead><tr><th>Field</th><th>Wajib</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td><code>srcset</code></td><td>Ya</td><td>Daftar kandidat, bisa berupa satu URL atau banyak URL dengan descriptor <code>800w</code> atau <code>2x</code>.</td></tr>
+        <tr><td><code>type</code></td><td>Tidak</td><td>MIME type, misalnya <code>image/avif</code>. Browser melewati <code>&lt;source&gt;</code> yang tidak didukung.</td></tr>
+        <tr><td><code>media</code></td><td>Tidak</td><td>Media query, misalnya <code>(min-width: 768px)</code>.</td></tr>
+        <tr><td><code>sizes</code></td><td>Tidak</td><td>Petunjuk ukuran untuk perhitungan <code>srcset</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note"><strong>Belum tersedia:</strong> prop <code>fit</code> dan <code>natural</code> masih berupa usulan dan belum diterapkan di <code>WKPicture.vue</code>. Jangan menggunakannya sampai ditambahkan ke <code>defineProps</code>.</div>
+
+    <h3>Contoh 1: Pemakaian dasar</h3>
+    <p>Paling sederhana: satu gambar dengan <code>src</code> dan <code>alt</code>. Gambar dimuat dengan <code>loading="lazy"</code> karena default-nya.</p>
+    <pre><code>&lt;WKPicture
+  src="/images/menu/nasi-goreng.jpg"
+  alt="Nasi goreng spesial"
+/&gt;</code></pre>
+
+    <h3>Contoh 2: Gambar hero (di atas lipatan)</h3>
+    <p>Gambar yang langsung terlihat saat halaman dibuka sebaiknya tidak lazy-load dan diberi prioritas unduhan tinggi. Kombinasikan <code>loading="eager"</code> dengan <code>fetchpriority="high"</code>. Isi <code>width</code> dan <code>height</code> dengan ukuran pixel asli gambar agar browser mencadangkan ruang sebelum gambar selesai dimuat.</p>
+    <pre><code>&lt;WKPicture
+  src="/images/hero/lobby-1600.jpg"
+  alt="Lobi restoran"
+  sizes="100vw"
+  loading="eager"
+  fetchpriority="high"
+  :width="1600"
+  :height="900"
+/&gt;</code></pre>
+
+    <h3>Contoh 3: Format modern dengan urutan prioritas</h3>
+    <p>Browser memilih <code>&lt;source&gt;</code> pertama yang didukung dari atas ke bawah. Letakkan format paling modern (AVIF) di depan, lalu WebP. Jika tidak ada yang didukung, <code>src</code> pada <code>&lt;img&gt;</code> dipakai sebagai gambar akhir. Setiap <code>&lt;source&gt;</code> membawa <code>sizes</code> sendiri agar perhitungan <code>srcset</code> benar.</p>
+    <pre><code>&lt;WKPicture
+  src="/images/hero/lobby-1600.jpg"
+  alt="Lobi restoran"
+  sizes="100vw"
+  :sources="[
+    {
+      srcset: '/images/hero/lobby-800.avif 800w, /images/hero/lobby-1600.avif 1600w',
+      type: 'image/avif',
+      sizes: '100vw'
+    },
+    {
+      srcset: '/images/hero/lobby-800.webp 800w, /images/hero/lobby-1600.webp 1600w',
+      type: 'image/webp',
+      sizes: '100vw'
+    }
+  ]"
+/&gt;</code></pre>
+
+    <h3>Contoh 4: Gambar berbeda untuk mobile dan desktop</h3>
+    <p>Gunakan <code>media</code> untuk memilih gambar berdasarkan lebar layar. Urutan tetap berpengaruh: contoh ini memakai kondisi yang saling eksklusif, sehingga urutannya tidak mengubah hasil.</p>
+    <pre><code>&lt;WKPicture
+  src="/images/banner/desktop.jpg"
+  alt="Promo akhir pekan"
+  :sources="[
+    {
+      srcset: '/images/banner/mobile.webp',
+      media: '(max-width: 767px)',
+      type: 'image/webp'
+    },
+    {
+      srcset: '/images/banner/desktop.webp',
+      media: '(min-width: 768px)',
+      type: 'image/webp'
+    }
+  ]"
+/&gt;</code></pre>
+
+    <h3>Contoh 5: Data dinamis dengan fallback khusus</h3>
+    <p>Saat data dari API bisa kosong, lewatkan <code>null</code> atau string kosong ke <code>src</code>. Komponen langsung menampilkan <code>fallback</code> tanpa mengirim permintaan ke URL kosong. Gunakan <code>fallback</code> sendiri jika ingin placeholder yang sesuai dengan konteks.</p>
+    <pre><code>&lt;WKPicture
+  :src="menu.image"
+  alt="Foto menu"
+  fallback="/images/menu-placeholder.svg"
+/&gt;</code></pre>
+
+    <h3>Contoh 6: Daftar gambar dalam <code>v-for</code></h3>
+    <p>Untuk daftar panjang, biarkan <code>loading</code> tetap <code>"lazy"</code> agar gambar di bawah layar tidak ikut diunduh. Setiap item harus punya <code>:key</code> yang stabil, misalnya <code>item.id</code>.</p>
+    <pre><code>&lt;WKPicture
+  v-for="item in menuItems"
+  :key="item.id"
+  :src="item.image"
+  :alt="item.name"
+/&gt;</code></pre>
+
+    <h3>Contoh 7: Mengatur ukuran dan gaya dari luar</h3>
+    <p>Atribut <code>class</code> yang Anda berikan ke <code>WKPicture</code> diterapkan ke elemen <code>&lt;picture&gt;</code>, bukan ke <code>&lt;img&gt;</code>. Karena <code>.app-image</code> bersifat scoped, CSS dari parent tidak bisa langsung mengenainya. Gunakan <code>:deep()</code> untuk menjangkau <code>&lt;img&gt;</code>.</p>
+    <pre><code>&lt;WKPicture
+  class="card-photo"
+  src="/images/menu/nasi-goreng.jpg"
+  alt="Nasi goreng spesial"
+/&gt;
+
+&lt;style scoped&gt;
+.card-photo {
+  display: block;
+  height: 220px; /* img mengisi 100% tinggi, jadi parent harus punya tinggi */
+}
+
+.card-photo :deep(img) {
+  object-position: center top;
+}
+&lt;/style&gt;</code></pre>
+    <div class="note">Karena <code>&lt;img&gt;</code> memakai <code>height: 100%</code>, tinggi parent harus pasti. Jika parent tidak punya tinggi, gambar bisa terlihat kosong atau tidak sesuai.</div>
+
+    <h3>Contoh 9: Memakai tipe <code>ImageSource</code> secara eksplisit</h3>
+    <p>Jika <code>sources</code> disimpan di variabel terpisah, beri tipe <code>ImageSource[]</code> agar TypeScript memeriksa field-nya. Impor tipe dengan <code>import type</code> dari <code>wk-picture.types.ts</code> supaya tidak ikut ke bundle. Komponen membandingkan <em>isi</em> <code>sources</code>, sehingga array yang dibuat ulang dengan isi sama tidak memicu reset. Mendefinisikannya di <code>script setup</code> tetap disarankan agar template lebih mudah dibaca.</p>
+    <pre><code>&lt;script setup lang="ts"&gt;
+import WKPicture from '~/components/base/WKPicture.vue';
+import type { ImageSource } from '~/components/base/wk-picture.types';
+
+const heroSources: ImageSource[] = [
+  {
+    srcset: '/images/hero/lobby-800.avif 800w, /images/hero/lobby-1600.avif 1600w',
+    type: 'image/avif',
+    sizes: '100vw',
+  },
+  {
+    srcset: '/images/hero/lobby-800.webp 800w, /images/hero/lobby-1600.webp 1600w',
+    type: 'image/webp',
+    sizes: '100vw',
+  },
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;WKPicture
+    src="/images/hero/lobby-1600.jpg"
+    alt="Lobi restoran"
+    sizes="100vw"
+    :sources="heroSources"
+    loading="eager"
+    fetchpriority="high"
+    :width="1600"
+    :height="900"
+  /&gt;
+&lt;/template&gt;</code></pre>
+    <div class="note">Field <code>srcset</code> wajib. Jika salah mengetik nama field, misalnya <code>srcSet</code>, TypeScript akan menandainya sebelum halaman dijalankan.</div>
+
+    <h3>Catatan penggunaan</h3>
+    <ul>
+      <li>Selalu isi <code>alt</code>. Untuk gambar dekoratif, gunakan <code>alt=""</code> agar pembaca layar mengabaikannya.</li>
+      <li>Mengganti <code>src</code> atau <code>sources</code> akan mereset status kegagalan. Reset hanya terjadi jika <em>isi</em> berubah. Array <code>sources</code> yang dibuat ulang dengan isi sama, termasuk array inline di template, tidak memicu reset.</li>
+      <li><code>width</code> dan <code>height</code> hanya dipakai sebagai ukuran intrinsik dan untuk mencadangkan ruang. Tidak ada validasi nilai, jadi isi dengan bilangan bulat positif. Ukuran tampilan tetap diatur oleh CSS <code>.app-image</code>.</li>
+    </ul>
+  </section>
+
+  <section id="handler-flow" data-searchable>
+    <h2>Error Handler Flow: <code>handleError</code></h2>
+    <p>Penjelasan ini menjelaskan bagaimana <code>handleError</code> memilih stage. Handler <strong>tidak berjalan sebagai pipeline yang selalu berurutan A → B → C</strong>. Setiap event error diperiksa dari atas, dan kondisi pertama yang cocok menentukan stage. Setelah satu stage menjalankan <code>return</code>, event itu selesai. Stage berikutnya dicapai oleh <strong>event error baru</strong> dari <code>&lt;img&gt;</code> yang dibuat ulang lewat <code>retryKey++</code>, bukan dengan melanjutkan fungsi yang sama.</p>
+
+    <h3>Urutan pemeriksaan per event</h3>
+    <ol>
+      <li><strong>Guard <code>!el.isConnected</code>:</strong> event dari <code>&lt;img&gt;</code> lama yang sudah dilepas diabaikan.</li>
+      <li><strong>Guard 0:</strong> jika <code>el.src</code> sama dengan <code>runtimePlaceholderSrc</code>, berhenti.</li>
+      <li><strong>Stage A</strong> dicek. Jika cocok, <code>return</code>.</li>
+      <li><strong>Stage B</strong> dicek. Jika cocok, <code>return</code>.</li>
+      <li><strong>Stage C</strong> adalah sisanya. Tidak punya kondisi sendiri, sehingga dijalankan jika tidak ada stage sebelumnya yang cocok.</li>
+    </ol>
+    <p>Jika Stage A cocok, Stage B tidak pernah diperiksa untuk event tersebut.</p>
+
+    <h3>Kondisi masuk setiap stage</h3>
+    <table>
+      <thead><tr><th>Stage</th><th>Kondisi</th><th>Arti</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>A</td>
+          <td><code>sources.length &gt; 0</code>, <code>!pictureSourceFailed</code>, dan <code>selectedImgUrl !== el.src</code></td>
+          <td>Browser memilih <code>&lt;source&gt;</code> dan gagal memuatnya. String kosong pada <code>selectedImgUrl</code> juga masuk ke sini.</td>
+        </tr>
+        <tr>
+          <td>B</td>
+          <td><code>primarySrcAtFailure</code> tidak kosong, <code>selectedImgUrl === el.src</code>, <code>fallbackUrl</code> valid, dan <code>el.src !== fallbackUrl</code></td>
+          <td><code>&lt;img src&gt;</code> utama gagal, dan fallback berbeda dari URL yang gagal.</td>
+        </tr>
+        <tr>
+          <td>C</td>
+          <td>Tidak ada stage sebelumnya yang cocok</td>
+          <td>Placeholder dibuat lewat canvas dan dipasang setelah pengecekan stale.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Penyebab setiap jalur</h3>
+    <table>
+      <thead><tr><th>Penyebab</th><th>Stage</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;source&gt;</code> yang dipilih browser gagal dimuat (404, decode error)</td><td>A</td></tr>
+        <tr><td>Tidak ada <code>sources</code>, dan <code>src</code> utama gagal</td><td>B</td></tr>
+        <tr><td><code>sources</code> ada tetapi tidak ada yang cocok media/type, lalu <code>src</code> utama gagal</td><td>B</td></tr>
+        <tr><td><code>src</code> kosong atau <code>null</code>, dan fallback gagal</td><td>C</td></tr>
+        <tr><td><code>props.fallback</code> tidak valid sebagai URL, sehingga <code>fallbackUrl</code> kosong</td><td>C</td></tr>
+        <tr><td><code>props.src</code> sama dengan <code>props.fallback</code>, sehingga <code>el.src === fallbackUrl</code></td><td>C</td></tr>
+        <tr><td>Fallback gagal setelah Stage B, sehingga <code>el.src</code> sudah sama dengan fallback</td><td>C</td></tr>
+        <tr><td>Placeholder runtime gagal dimuat</td><td>Guard 0, berhenti</td></tr>
+        <tr><td>Event dari <code>&lt;img&gt;</code> lama yang sudah dilepas</td><td>Guard <code>!isConnected</code>, berhenti</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Rantai event dalam praktik</h3>
+    <p>Setiap stage menghasilkan <code>&lt;img&gt;</code> baru, sehingga event berikutnya datang dari elemen baru. Beberapa contoh rantai:</p>
+    <ul>
+      <li><strong>A → B → C:</strong> <code>&lt;source&gt;</code> gagal (A), lalu <code>&lt;img src&gt;</code> utama gagal (B), lalu fallback gagal (C). Placeholder yang kemudian gagal dimuat ditangkap oleh Guard 0.</li>
+      <li><strong>B → A tidak lagi terjadi:</strong> Stage B sekarang juga men-set <code>pictureSourceFailed = true</code> sebelum fallback dipasang, sehingga <code>&lt;source&gt;</code> sudah dinonaktifkan dan tidak ikut seleksi ulang.</li>
+      <li><strong>C tanpa A atau B:</strong> <code>src</code> kosong dengan fallback yang rusak.</li>
+    </ul>
+    <p>Setelah A, B, atau C, <code>pictureSourceFailed</code> menjadi <code>true</code>, sehingga <code>&lt;source&gt;</code> tidak dirender lagi sampai watcher mereset status.</p>
+
+    <h3>Reset</h3>
+    <p>Watcher pada <code>props.src</code> dan <code>sourcesKey</code> (isi <code>props.sources</code> dalam bentuk string) mereset status kegagalan, lalu rantai dimulai dari awal. <code>retryKey</code> tidak direset, supaya <code>&lt;img&gt;</code> tidak dipakai ulang oleh Vue. Array <code>sources</code> yang dibuat ulang dengan isi sama tidak memicu reset. Lihat section Fixes untuk status terbaru.</p>
+  </section>
+
 
   <footer class="muted" style="margin-top:2rem; font-size:0.85rem; border-top:1px solid var(--border); padding-top:0.75rem;">
     Generated as a single-file, self-contained HTML document. Content reflects the implementation present in <code>app/components/base/WKPicture.vue</code> and <code>app/utils/drawPlaceholderToCanvas.ts</code> at the time of writing.
@@ -744,6 +880,59 @@ height?: number | string;
 
   input.addEventListener('input', (e) => applySearch(e.target.value));
 })();
+  // ─── TOC resize (drag splitter) ──────────────────────────────
+  (function () {
+    var nav = document.querySelector('nav.toc');
+    var splitter = document.getElementById('splitter');
+    if (!nav || !splitter) return;
+
+    var KEY = 'wkpicture-docs-toc-width';
+    var MIN = 200;
+
+    function clamp(w) {
+      return Math.min(Math.max(w, MIN), window.innerWidth * 0.6);
+    }
+
+    try {
+      var saved = parseInt(localStorage.getItem(KEY), 10);
+      if (saved) nav.style.width = clamp(saved) + 'px';
+    } catch (e) { /* storage unavailable (e.g. file:// policy) — ignore */ }
+
+    var dragging = false;
+
+    splitter.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      splitter.setPointerCapture(e.pointerId);
+      document.body.classList.add('resizing');
+      e.preventDefault();
+    });
+
+    splitter.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      nav.style.width = clamp(e.clientX) + 'px';
+    });
+
+    function stop() {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('resizing');
+      try { localStorage.setItem(KEY, parseInt(nav.style.width, 10)); } catch (e) {}
+    }
+    splitter.addEventListener('pointerup', stop);
+    splitter.addEventListener('pointercancel', stop);
+
+    // Double-click resets to the default width.
+    splitter.addEventListener('dblclick', function () {
+      nav.style.width = '';
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+
+    // Keep the TOC within bounds when the window shrinks.
+    window.addEventListener('resize', function () {
+      var current = parseInt(nav.style.width, 10);
+      if (current) nav.style.width = clamp(current) + 'px';
+    });
+  })();
 </script>
 </body>
 </html>

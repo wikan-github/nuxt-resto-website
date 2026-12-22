@@ -1,260 +1,321 @@
 <script
-     setup
-     lang="ts"
+  setup
+  lang="ts"
 >
-     import { drawPlaceholderToCanvas } from '../../utils/drawPlaceholderToCanvas';
+  // ============================================================
+  // WKPicture.vue — the image primitive
+  //
+  // WHY: A plain <img> shows a broken-image icon when the source is missing or 404s. 
+  // This component guarantees a clean fallback in every failure
+  // mode while preserving dev-time visibility into missing assets.
+  // ============================================================
+  import { drawPlaceholderToCanvas } from '../../utils/drawPlaceholderToCanvas';
+  import type { ImageSource } from './wk-picture.types';
 
-     // ============================================================
-     // WKPicture.vue — the image primitive
-     //
-     // WHY: A plain <img> shows a broken-image icon when the source is missing or 404s. 
-     // This component guarantees a clean fallback in every failure
-     // mode while preserving dev-time visibility into missing assets.
-     // ============================================================
 
-     // ─── Types ────────────────────────────────────────────────────────────────
-     // Shape of one <source> entry. Mirrors the native HTML attributes 1:1
-     // so anyone who knows <picture> can use this without learning a new DSL.
-     export type ImageSource = {
-          srcset: string; // required — comma-separated candidate list
-          media?: string; // e.g. "(min-width: 768px)"
-          type?: string; // e.g. "image/avif", "image/webp"
-          sizes?: string; // slot size hint, usually set on <img> but allowed here
-     };
-
-     // ─── Props mimicking HTML Picture and Image attributes────────────────────
-     //ref: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture
-     const props = withDefaults(
-          defineProps<{
-               src?: string | null; // fallback image — REQUIRED by <img>
-               alt: string; // a11y text
-               fallback?: string; // shown when src is missing or errors
-               sources?: ImageSource[]; // optional responsive/format variants
-               sizes?: string; // passed to <img> for srcset math
-               loading?: "lazy" | "eager"; //passed to <img> for loading behavior
-               decoding?: "sync" | "async" | "auto"; //passed to <img> for decoding behavior
-          }>(),
-          {
-               fallback: "/images/placeholder.svg", // default fallback image (in case src is missing or fails)
-               sources: () => [], 	// factory function so every instance gets its own array (no shared ref),
-               loading: "lazy", //default to lazy loading performance optimization\
-               decoding: "async",
-          },
-     );
+  // ─── Props mimicking HTML Picture and Image attributes────────────────────
+  //ref: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture
+  const props = withDefaults(
+    defineProps<{
+      src?: string | null; // fallback image — REQUIRED by <img>
+      alt: string; // a11y text
+      fallback?: string; // shown when src is missing or errors
+      sources?: ImageSource[]; // optional responsive/format variants
+      sizes?: string; // passed to <img> for srcset math
+      loading?: "lazy" | "eager"; //passed to <img> for loading behavior
+      decoding?: "sync" | "async" | "auto"; //passed to <img> for decoding behavior
+      fetchpriority?: "high" | "low" | "auto"; //passed to <img> for fetch priority
+      width?: number | string;   // pixel asli gambar, bila diketahui
+      height?: number | string;  // pixel asli gambar, bila diketahui
+    }>(),
+    {
+      fallback: "/images/placeholder.svg", // default fallback image (in case src is missing or fails)
+      sources: () => [], 	// factory function so every instance gets its own array (no shared ref),
+      loading: "lazy", //default to lazy loading performance optimization\
+      decoding: "async",
+      fetchpriority: "auto",
+    },
+  );
 
 
 
-     // const failedSrcUrl = ref<string | null | undefined>(null);
-     //save failed <img src> url, may be for logging 
-     // or just for telling parent component in future, so parent can make decision then
-     //later we can emit event for this
-     const failedImgSrc = ref('');
-     const runtimePlaceholderSrc = ref('');
-     const primarySrcFailed = ref(false);
+  // ─── Reactive state
 
-     //boolean flag for failed loading <picture> -> <source> -> <srcset> 
-     const pictureSourceFailed = ref(false);
+  const failedSelectedImgUrl = ref(''); //el.currentSrc of the <img> taht failed to load. 
+  const runtimePlaceholderSrc = ref('');
+  const imgSrcFailed = ref(false);
 
-     // Derived: is the CURRENT src the one that errored?
-     // Automatically false when src changes — no watcher, no reset effect.
-     // const failed = computed(() => !!props.src && failedSrc.value === props.src); //lazy
+  //boolean flag for failed loading <picture> -> <source> -> <srcset> 
+  const pictureSourceFailed = ref(false);
 
-     // const isCurrentSrcFailed = computed(() => Boolean(normalizedImgUrl) && failedSrcUrl.value === props.src); //lazy
+  // Derived: is the CURRENT src the one that errored?
+  // Automatically false when src changes — no watcher, no reset effect.
+  // const failed = computed(() => !!props.src && failedSrc.value === props.src); //lazy
 
-     // Bumped to force the <img> to re-fetch after a failed <source>.
-     const retryKey = ref(0);
+  // const isCurrentSrcFailed = computed(() => Boolean(normalizedImgUrl) && failedSrcUrl.value === props.src); //lazy
 
-     // ─── Watchers ─────────────────────────────────────────────────────────────
-     //observes the component’s src and sources props   
-     //so if parent change props.src or props.sources, 
-     // it will trigger image rerendering
-     watch(
-          () => [props.src, props.sources] as const,
-          () => {
-               failedImgSrc.value = ''; //reset
-               runtimePlaceholderSrc.value = ''; //reset
-               primarySrcFailed.value = false; //reset
-               pictureSourceFailed.value = false; //reset
-               retryKey.value = 0; //reset
-          },
-          { deep: false, immediate: false }
-     );
+  //variabel reaktif untuk memaksa Vue merender ulang <img> saat terjadi kegagalan.
+  const retryKey = ref(0);
 
-     // const shouldRenderPictureSources will always true if selected <picture source srcset> not failed to load and props.sources.length > 0, otherwise false.
-     const shouldRenderPictureSources = computed(
-          (): boolean =>
-               // Boolean(normalizedImgSrc.value) &&
-               // !isCurrentSrcFailed.value &&
-               // pictureSourcesEnabled.value &&
-               props.sources.length > 0 && !pictureSourceFailed.value
-     );
+  // Serialisasi sources menjadi string. 
+  // Ini digunakan sebagai dependensi untuk watcher, karena array tidak dapat dibandingkan secara langsung.
+  const sourcesKey = computed(() => JSON.stringify(props.sources));
 
-     //reports the image url currently loaded, for dev-time logging.
-     function handleLoad(event: Event) {
-          if (import.meta.dev) {
-               const img = event.target as HTMLImageElement;
-               console.log(`[WKPicture] image loaded: ${img.currentSrc}`);
-          }
-     }
+  // ─── Watchers ─────────────────────────────────────────────────────────────
+  //observes the component’s src and sources props   
+  //so if parent change props.src or props.sources, 
+  // it will trigger image rerendering
+  watch(
+    [() => props.src, sourcesKey],
+    () => {
+      failedSelectedImgUrl.value = ''; //reset
+      runtimePlaceholderSrc.value = ''; //reset
+      imgSrcFailed.value = false; //reset
+      pictureSourceFailed.value = false; //reset
+      //retryKey.value = 0; //retrykey is not reset, that could cause <img> to be reused by Vue, which is not what we want.
+    },
+    { deep: false, immediate: false }
+  );
 
-     //handleError — source, primary, fallback, then runtime placeholder
-     // ─── Error handler ────────────────────────────────────────────────────────
-     // Disable failed <source> candidates, then try the primary src and fallback.
-     async function handleError(event: Event) {
-          const el = event.target as HTMLImageElement;
-          //(property) HTMLImageElement.currentSrc: string
-
-          // The currentSrc read-only property of the HTMLImageElement interface indicates the URL of the image selected by the browser to load.
-          //HTMLImageElement.currentSrc is the browser-selected final URL after evaluating the <picture>/<source> candidates and the <img src> fallback.
-
-          const imgUrl = el.currentSrc || '';
-
-          if (runtimePlaceholderSrc.value && imgUrl === runtimePlaceholderSrc.value) {
-               if (import.meta.dev) {
-                    console.error('[WKPicture] Runtime placeholder image failed to load.');
-               }
-               return;
-          }
-
-          // Stage A — make sure it was a selected <picture> -> <source> -> <srcset> that failed, not the <img> -> src property itself.
-          if (
-               props.sources.length > 0 && !pictureSourceFailed.value &&
-               imgUrl !== el.src
-               //failedImageUrl !== normalizedImgSrc.value cek belakangan, bisa jadi <img src> memiliki url yang sama dengan salah satu <source set> yang gagal,
-          ) {
-               // pictureSourcesEnabled.value = false;
+  // const shouldRenderPictureSources will always true if selected <picture source srcset> not failed to load and props.sources.length > 0, otherwise false.
+  const shouldRenderPictureSources = computed(
+    (): boolean =>
+      // Boolean(normalizedImgSrc.value) &&
+      // !isCurrentSrcFailed.value &&
+      // pictureSourcesEnabled.value &&
+      props.sources.length > 0 && !pictureSourceFailed.value
+  );
 
 
-               // force vue to recreate the <img> element with the same src, which will now be used as the fallback.
-               //but if new <img> el is created, it will do <source> selection again, 
-               //so we need to remove the <source> el from DOM, so that the browser will not select <source> again, and it will use <img src> as fallback.
-               //the v-if="shouldRenderPictureSources" will remove the <source> el from DOM, so that the browser will not select <source> again, 
-               // and it will use <img src> as fallback. 
-               //the shouldRenderPictureSurces will be recomputed to false 
-               // when the ractive property pictureSourceFailed.value changed to true 
-               //flag untuk menandai bahwa selected <source srcset> gagal 
-               pictureSourceFailed.value = true;
-               retryKey.value++;
-               if (import.meta.dev) {
-                    console.error (`Selected WKPicture source image failed to load : ${imgUrl}`,
-                     `\nRetrying with <img src> fallback: ${resolvedImgSrc.value}`    
-                    );
-               }
-               
-               return; //stage 1 handled, exit function, do not continue to stage 2
-          }
+  function handleLoad(event: Event) {
+    //reports the image url currently loaded, for dev-time logging.
+    if (!import.meta.dev) return;
 
-          const primarySrcAtFailure = normalizedImgSrc.value; //trimmed props.src or empty string if missing
-          const fallbackSrc = props.fallback;
+    const img = event.target as HTMLImageElement;
+    const loaded = img.currentSrc || img.src;
 
-          // Normalize fallback URL for comparison with the absolute el.src.
-          const fallbackUrl = new URL(fallbackSrc, el.ownerDocument.baseURI).href;
+    const label = loaded.startsWith('data:')
+      ? `${loaded.slice(0, 32)}… (${loaded.length} chars)`
+      : loaded;
 
-          if (primarySrcAtFailure && imgUrl === el.src && el.src !== fallbackUrl) {
-               failedImgSrc.value = imgUrl;
-               primarySrcFailed.value = true;
-               retryKey.value++;
-               return;
-          }
+    console.log(`[WKPicture] loaded: ${label}`);
+  }
 
-          failedImgSrc.value = imgUrl;
-          if (import.meta.dev) {
-               console.error(`[WKPicture] image src failed: ${failedImgSrc.value}`); 
-               console.warn('[WKPicture] Both image sources failed; rendering a runtime placeholder.');
-          }
 
-          try {
-               const placeholderSrc = await drawPlaceholderToCanvas(el, { title: el.alt });
-               // Do not apply a stale placeholder if the parent changed the image while rendering.
-               if (
-                    normalizedImgSrc.value === primarySrcAtFailure &&
-                    props.fallback === fallbackSrc &&
-                    failedImgSrc.value === imgUrl
-               ) {
-                    runtimePlaceholderSrc.value = placeholderSrc;
-                    retryKey.value++;
-               }
-          } catch (error) {
-               console.error('[WKPicture] Could not render the runtime placeholder.', error);
-          }
-     }
+  async function handleError(event: Event) {
+    /* Alur handleError:
+         Guard !el.isConnected: mengabaikan event dari <img> lama yang sudah dilepas Vue.
 
-     // ─── Normalized src ───────────────────────────────────────────────────────
-     // Trim whitespace and convert empty string to null. This is the "real" src  
-     const normalizedImgSrc = computed(() => props.src?.trim() || '');
+         Guard 0: jika el.src sama dengan runtimePlaceholderSrc, berhenti. Ini mencegah loop.
 
-     // Use the fallback for an empty or failed primary src; use the generated image if both fail.
-     const resolvedImgSrc = computed(() => {
-          const src: string = normalizedImgSrc.value;
-          if (runtimePlaceholderSrc.value) return runtimePlaceholderSrc.value;
-          if (!src || primarySrcFailed.value) return props.fallback;
-          return src;
-     });
+         Stage A: jika ada sources, belum ada <source> yang gagal, dan selectedImgUrl !== el.src, maka <source> ditandai gagal lalu <img> dibuat ulang tanpa element <source>.
 
-     
+         Stage B: jika src utama gagal (selectedImgUrl === el.src), fallback valid, dan el.src bukan fallback, maka imgSrcFailed = true dan <img> dibuat ulang dengan fallback.
+
+         Stage C: jika semua gagal, placeholder dibuat lewat canvas, dengan pengecekan stale setelah await.
+    */
+
+    const el = event.target as HTMLImageElement;
+
+    // Cegah pemrosesan event error yang datang terlambat 
+    // dari elemen <img> lama yang sudah dilepas dari DOM
+    // akibat pergantian :key="retryKey".
+    if (!el.isConnected) return;
+
+
+    //gunakan alamat image yang telah dipilih browser yaitu el.currentSrc
+    const selectedImgUrl = el.currentSrc || '';
+
+    // ── Guard 0: Terminal
+    if (runtimePlaceholderSrc.value && el.src === runtimePlaceholderSrc.value) {
+      //cegah infinite loop
+      //el.src adalah atribut src elemen <img>
+      /* 
+      Jika handleError dipanggil lagi, 
+      runtimePlaceholderSrc sudah terisi, dan URL gambar yang gagal (el.src) sama dengan placeholder itu, 
+      maka fungsi langsung return. 
+      Tidak ada retry dan tidak ada pembuatan placeholder baru.
+       */
+      if (import.meta.dev) {
+        console.error('[WKPicture] Runtime placeholder image failed to load.');
+      }
+      return;
+    }
+
+    // Stage A — Kegagalan <source> pada <picture> → <source> → <srcset>
+    if (
+      props.sources.length > 0 && !pictureSourceFailed.value &&
+      selectedImgUrl !== el.src
+    ) {
+
+      // force vue to recreate the <img> element with the same src, which will now be used as the fallback.
+      //but if new <img> el is created, it will do <source> selection again, 
+      //so we need to remove the <source> el from DOM, so that the browser will not select <source> again, and it will use <img src> as fallback.
+      //the v-if="shouldRenderPictureSources" will remove the <source> el from DOM, so that the browser will not select <source> again, 
+      // and it will use <img src> as fallback. 
+      //the shouldRenderPictureSurces will be recomputed to false 
+      // when the ractive property pictureSourceFailed.value changed to true 
+      //tandai bahwa <source srcset> yang gagal 
+      pictureSourceFailed.value = true;
+      retryKey.value++; //
+      if (import.meta.dev) {
+        console.error(`Stage A: WKPicture failed load: \n ${selectedImgUrl}`
+        );
+      }
+      return;
+    }
+
+
+    // ── Stage B: Kegagalan primary `src` -> beralih ke `props.fallback`
+    const fallbackSrc = props.fallback;
+
+    /* Selama menunggu, fungsi melakukan await drawPlaceholderToCanvas(...)
+    parent bisa saja mengganti props.src, 
+    sehingga normalizedImgSrc.value ikut berubah. 
+    Jika placeholder lama tetap diterapkan setelah src baru masuk, 
+    gambar yang tampil tidak sesuai dengan src yang sekarang 
+    oleh karena itu <img src> perlu dibuat snapshotnya dari nilai normalizedImgSrc.value saat ini,
+    */
+    const primarySrcAtFailure = normalizedImgSrc.value;
+
+    // Normalize fallback URL for comparison with the absolute el.src.
+    // const fallbackUrl = new URL(fallbackSrc, el.ownerDocument.baseURI).href;
+    let fallbackUrl = '';
+
+    // Bungkus `new URL(...)` dalam try/catch karena handleError bersifat async;
+    // jika `props.fallback` berisi string URL tidak valid, 
+    // tidak akan terjadi unhandled rejection
+    // dan alur langsung turun ke Stage C.
+
+    try {
+      fallbackUrl = new URL(fallbackSrc, el.ownerDocument.baseURI).href;
+    } catch {
+      fallbackUrl = '';
+    }
+
+    //tambahkan pengecekan `fallbackUrl` tidak kosong sebelum membandingkan dengan `el.src`
+    if (primarySrcAtFailure && selectedImgUrl === el.src && fallbackUrl && el.src !== fallbackUrl) {
+      failedSelectedImgUrl.value = selectedImgUrl;
+      imgSrcFailed.value = true;
+
+      // Tandai sumber <picture> gagal agar komponen beralih ke sumber cadangan.
+      pictureSourceFailed.value = true;
+
+      //trigger vue re-render <img> with fallback src
+      retryKey.value++;
+      if (import.meta.dev) {
+        console.error(`Stage B: WKPicture failed load: \n ${selectedImgUrl}`
+        );
+      }
+      return;
+    }
+
+    // ── Stage C: Upaya terakhir -> render placeholder kanvas secara runtime 
+    failedSelectedImgUrl.value = selectedImgUrl;
+    if (import.meta.dev) {
+      console.error(`Stage C: WKPicture failed load: \n ${failedSelectedImgUrl.value}`);
+    }
+
+    try {
+      const placeholderSrc = await drawPlaceholderToCanvas(el, { title: el.alt });
+      // Do not apply a stale placeholder 
+      // if the parent changed the image while rendering.
+      if (
+        normalizedImgSrc.value === primarySrcAtFailure &&
+        props.fallback === fallbackSrc &&
+        failedSelectedImgUrl.value === selectedImgUrl
+      ) {
+        //Pastikan semua elemen <source> ikut dimatikan saat placeholder runtime diterapkan, 
+        // agar tidak ada <source> tersisa yang merebut seleksi gambar.
+        pictureSourceFailed.value = true;
+        runtimePlaceholderSrc.value = placeholderSrc;
+        retryKey.value++;
+      }
+    } catch (error) {
+      console.warn('WKPicture Could not render the runtime placeholder.', error);
+    }
+  }
+
+  // ─── Normalized src ───────────────────────────────────────────────────────
+  // Trim whitespace and convert empty string to null. This is the "real" src  
+  const normalizedImgSrc = computed(() => props.src?.trim() || '');
+
+  // Use the fallback for an empty or failed primary src; 
+  // use the generated image if both fail.
+  const resolvedImgSrc = computed(() => {
+    const src: string = normalizedImgSrc.value;
+    if (runtimePlaceholderSrc.value) return runtimePlaceholderSrc.value;
+    if (!src || imgSrcFailed.value) return props.fallback;
+    return src;
+  });
+
+
 </script>
 <template>
-     <!-- <picture> is a selector, not a renderer: it must WRAP the <img>.
+  <!-- <picture> is a selector, not a renderer: it must WRAP the <img>.
        If the <img> is a sibling, the whole element does nothing. -->
-     <picture>
-          <!-- Guarded block: sources are only considered when we have a valid src.
+  <picture>
+    <!-- Guarded block: sources are only considered when we have a valid src.
          Without this, the browser may resolve a <source> and bypass fallback. -->
-          <template v-if="shouldRenderPictureSources">
-               <source
-                    v-for="(s, i) in sources"
-                    :key="i"
-                    :srcset="s.srcset"
-                    :media="s.media"
-                    :type="s.type"
-                    :sizes="s.sizes"
-               />
-          </template>
+    <template v-if="shouldRenderPictureSources">
+      <source
+        v-for="(s, i) in sources"
+        :key="i"
+        :srcset="s.srcset"
+        :media="s.media"
+        :type="s.type"
+        :sizes="s.sizes"
+      />
+    </template>
 
-          <!-- The <img> is mandatory and must be the last child of <picture>.
+    <!-- The <img> is mandatory and must be the last child of <picture>.
          It's what actually renders and carries alt/class/error handling. -->
-          <!-- :key="retryKey" force re-render on retry  -->
-          <!-- :key="retryKey" adalah petunjuk khusus untuk Vue, bukan atribut HTML biasa. 
+    <!-- :key="retryKey" force re-render on retry  -->
+    <!-- :key="retryKey" adalah petunjuk khusus untuk Vue, bukan atribut HTML biasa. 
             retryKey awalnya 0; saat kode menjalankan retryKey.value++, key berubah. 
             Vue lalu menganggap <img> lama berbeda dan menggantinya dengan elemen <img> baru. -->
-          <!-- Ordering rule for sources: 
+    <!-- Ordering rule for sources: 
            if <source> element is present,
            browsers pick the first matching <source> top-to-bottom.
            Put the most modern format (avif) and the widest breakpoint first; 
             <img src> is the final fallback. 
             -->
-          <img
-               :key="retryKey"
-               :src="resolvedImgSrc"
-               :sizes="sizes"
-               :alt="alt"
-               :loading="loading"
-               :decoding="decoding"
-               class="app-image"
-               @error="handleError"
-               @load="handleLoad"
-          />
-     </picture>
+    <img
+      :key="retryKey"
+      :src="resolvedImgSrc"
+      :sizes="sizes"
+      :alt="alt"
+      :loading="loading"
+      :decoding="decoding"
+      class="app-image"
+      @error="handleError"
+      @load="handleLoad"
+      :fetchpriority="fetchpriority"
+      :width="width"
+      :height="height"
+    />
+  </picture>
 
 </template>
 <style scoped>
 .app-image {
-     /* Images are inline by default — they sit on the text baseline,
+  /* Images are inline by default — they sit on the text baseline,
      creating a mysterious 4px gap below. `block` removes it. */
-     display: block;
+  display: block;
 
-     /* Fill the container width. Combined with the parent's sizing,
+  /* Fill the container width. Combined with the parent's sizing,
      this makes AppImage behave predictably inside flex and grid
      layouts. */
-     width: 100%;
+  width: 100%;
 
-     /* Fill the container height. Without this, a flex parent might
+  /* Fill the container height. Without this, a flex parent might
      shrink or stretch the image unexpectedly. */
-     height: 100%;
+  height: 100%;
 
-     /* The critical one: fill the container while preserving the
+  /* The critical one: fill the container while preserving the
      image's aspect ratio. Crops the overflow instead of
      stretching (fill) or letterboxing (contain).
      Photos look professional; faces don't distort. */
-     object-fit: cover;
+  object-fit: cover;
 }
 </style>

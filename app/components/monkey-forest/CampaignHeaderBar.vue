@@ -4,7 +4,7 @@
 >
   import { onMounted } from "vue";
 
-  import BlinkingSignal from '~/components/base/BlinkingSignal.vue';
+  // import BlinkingSignal from '~/components/base/BlinkingSignal.vue';
 
   import BlinkingDot from '~/components/base/BlinkingDot.vue';
 
@@ -32,7 +32,7 @@
 
 <template>
   <!-- Sticky outer wrapper matching the dark forest page background -->
-  <header class="stickybar_wrapper">
+  <!-- <header class="stickybar_wrapper"> -->
     <div class="stickybar_container">
       <!-- 1. Left Slot: Concentric Target / BlinkingDot Icon -->
       <div
@@ -82,7 +82,7 @@
         <span class="wa_text">{{ displayedWAText }}</span>
       </button>
     </div>
-  </header>
+  <!-- </header> -->
 
 </template>
 
@@ -91,13 +91,13 @@
   scoped
 >
 /* Outer sticky bar: keeps the dark forest frame around the mint pill */
-.stickybar_wrapper {
+/* .stickybar_wrapper {
   position: sticky;
   top: 0;
   z-index: 51;
   padding: 5px 5px;
-  background-color: var(--color-forest, #1a2e22);
-}
+  background-color: var(--color-campaign-shell, #1c3525);
+} */
 
 /* Rounded light-mint pill divided into 4 horizontal columns */
 .stickybar_container {

@@ -1,0 +1,100 @@
+<script
+  lang="ts"
+  setup
+>
+  import WKPicture from '../base/WKPicture.vue';
+  import type { ImageSource } from '../base/wk-picture.types.ts';
+
+  const rewardImages: ImageSource[] = [
+    {
+      srcset: '/images/Tropical-View50-768.webp',
+      media: '(max-width:768px)',
+      type: 'image/webp',
+    },
+    {
+      srcset: '/images/Tropical-View50-1200.webp',
+      media: '(max-width:1200px)',
+      type: 'image/webp',
+    },
+    {
+      srcset: '/images/Tropical-View50-1536.webp',
+      media: '(min-width:1201px)',
+      type: 'image/webp',
+    }
+  ];
+
+  const fallbackImg: string = '/images/Tropical-View-Monkey-Forest-Adventure-1536.webp';
+  const alt = 'Tropical View Ubud Reward';
+</script>
+
+<template>
+  <section class="hero">
+    <div class="hero__media">
+      <WKPicture
+        id="reward_img"
+        :src="fallbackImg"
+        :sources="rewardImages"
+        :alt="alt"
+        width="1536"
+        height="1024"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div
+        id="overlay_shape"
+        class="hero__overlay"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <!-- [DIHAPUS] <InvitationCard /> -->
+  </section>
+</template>
+
+<style
+  scoped
+  lang="css"
+>
+/* ---------- HERO CONTAINER ---------- */
+
+.hero {
+  display: flex;
+  padding: 0;
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.hero__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 380 / 253;
+  overflow: hidden;
+  line-height: 0;
+}
+
+/* #reward_img is the <picture> root (attr fallthrough) */
+.hero__media :deep(#reward_img),
+.hero__media :deep(picture),
+.hero__media :deep(img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(3, 72, 51, 0) 0%,
+    rgba(3, 72, 51, 0.10) 25%,
+    rgba(3, 72, 51, 0.30) 80%,
+    rgba(2, 48, 34, 0.85) 90%,
+    rgba(1, 21, 15, 1) 100%
+  );
+}
+</style>
