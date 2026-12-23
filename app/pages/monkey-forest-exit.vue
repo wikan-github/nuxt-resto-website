@@ -50,9 +50,9 @@ const gps_click = () => {
     </div>
 
     <!-- 2. Konten Utama -->
-    <main class="campaign-main">
+    <!-- <main class="campaign-main"> -->
       <!-- Hero Banner -->
-      <CampaignHero />
+       <CampaignHero class="campaign_image_container"/>
 
       <!-- 3. Kartu Instruksi: "Just Finish Monkey Forest!" + QR Code -->
       <section class="card-section">
@@ -94,7 +94,7 @@ const gps_click = () => {
           <p class="package-placeholder__label">Monkey Forest Visitor Package</p>
         </div>
       </section>
-    </main>
+    <!-- </main> -->
 
     <!-- 5. Sticky Bottom Bar: 50m | Direct Me | GPS -->
     <footer class="sticky-bottom-bar">
@@ -127,10 +127,16 @@ const gps_click = () => {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: red;
-  padding: 6px 8px;
+  background-color: var(--color-campaign-shell, #1c3525);
+  padding: 6px 8px 0px 8px;
 }
 
+.campaign_image_container {
+    border: 1px solid white;
+    margin: 10px;
+    border-radius: 12px;
+    overflow: hidden;
+}
 .campaign-main {
   display: flex;
   flex-direction: column;

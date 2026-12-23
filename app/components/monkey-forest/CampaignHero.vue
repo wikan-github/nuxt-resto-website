@@ -27,7 +27,7 @@
 
 <template>
   <!-- Section pembungkus hero dengan padding samping sesuai bingkai mockup. -->
-  <section class="hero">
+  <section class="hero_image_container">
     <!-- Wadah media: rasio 3:2 + sudut membulat (rounded) sesuai Preview Mockup. -->
     <div class="hero__media">
       <WKPicture
@@ -57,12 +57,12 @@
 >
 /* ---------- HERO CONTAINER ---------- */
 
-.hero {
+.hero_image_container {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   /* Padding samping agar bingkai hijau gelap di sekeliling gambar terlihat */
-  padding: 0 8px;
+  /*padding: 0 8px;*/
 }
 
 .hero__media {
@@ -71,7 +71,7 @@
   /* Mengunci rasio 3:2 sesuai master file 1200x800 */
   aspect-ratio: 3 / 2;
   /* Sudut membulat sesuai wireframe Preview Mockup */
-  border-radius: 12px;
+ /* border-radius: 12px; */
   overflow: hidden;
   line-height: 0;
   background-color: #033323;
